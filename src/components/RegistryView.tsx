@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useMemo, useState } from 'react';
 import {
@@ -226,9 +226,9 @@ export function RegistryView({
   return (
     <div className="mx-auto max-w-7xl space-y-4">
       {/* Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-zinc-200 bg-white p-4 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
         <div className="flex flex-wrap items-center gap-2">
-          <div role="tablist" aria-label="Реестры" className="inline-flex rounded-lg border border-zinc-200 bg-zinc-100 p-1">
+          <div role="tablist" aria-label="Реестры" className="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-1">
             <button
               type="button"
               role="tab"
@@ -241,7 +241,7 @@ export function RegistryView({
                 subTab === 'zokii' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'
               }`}
             >
-              <Shield className="h-3.5 w-3.5 text-teal-700" />
+              <Shield className="h-3.5 w-3.5 text-blue-600" />
               <span>Паспорта ЗОКИИ ({zokii.length})</span>
             </button>
             <button
@@ -256,7 +256,7 @@ export function RegistryView({
                 subTab === 'channels' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'
               }`}
             >
-              <Server className="h-3.5 w-3.5 text-teal-700" />
+              <Server className="h-3.5 w-3.5 text-blue-600" />
               <span>Каналы и шлюзы ({channels.length})</span>
             </button>
           </div>
@@ -266,9 +266,9 @@ export function RegistryView({
           <button
             type="button"
             onClick={handleExport}
-            className="flex items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-zinc-50"
+            className="flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
           >
-            <Download className="h-3.5 w-3.5 text-teal-700" />
+            <Download className="h-3.5 w-3.5 text-blue-600" />
             <span>CSV</span>
           </button>
 
@@ -276,7 +276,7 @@ export function RegistryView({
             <button
               type="button"
               onClick={() => setZokiiModalOpen(true)}
-              className="flex items-center gap-1.5 rounded-lg bg-teal-700 px-3 py-2 text-xs font-bold text-white hover:bg-teal-800"
+              className="flex items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-2 text-xs font-bold text-white hover:bg-blue-700"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>Добавить ЗОКИИ</span>
@@ -297,7 +297,7 @@ export function RegistryView({
       </div>
 
       {/* Filters Bar */}
-      <search className="flex flex-wrap items-center gap-2.5 rounded-xl border border-zinc-200 bg-white px-4 py-3 text-xs shadow-xs">
+      <search className="flex flex-wrap items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs shadow-xs">
         <div className="relative flex-1 min-w-[220px]">
           <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-400" />
           <input
@@ -306,7 +306,7 @@ export function RegistryView({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Поиск по коду, объекту, IP или криптошлюзу..."
-            className="w-full rounded-lg border border-zinc-300 bg-zinc-50 py-1.5 pl-8 pr-3 outline-none focus:border-teal-600 focus:bg-white"
+            className="w-full rounded-lg border border-slate-300 bg-slate-50 py-1.5 pl-8 pr-3 outline-none focus:border-blue-600 focus:bg-white"
           />
         </div>
 
@@ -314,7 +314,7 @@ export function RegistryView({
           aria-label="Фильтр по подразделению"
           value={branchFilter}
           onChange={(e) => setBranchFilter(e.target.value)}
-          className="rounded-lg border border-zinc-300 bg-zinc-50 px-2.5 py-1.5 font-medium outline-none"
+          className="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 font-medium outline-none"
         >
           <option value="all">Все филиалы МЭС</option>
           {BRANCHES.map((b) => (
@@ -328,7 +328,7 @@ export function RegistryView({
           aria-label="Фильтр по состоянию"
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="rounded-lg border border-zinc-300 bg-zinc-50 px-2.5 py-1.5 font-medium outline-none"
+          className="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 font-medium outline-none"
         >
           <option value="all">Все состояния</option>
           {subTab === 'zokii' ? (
@@ -367,13 +367,13 @@ export function RegistryView({
                   onClick={() => setSelectedZokiiId(z.id)}
                   className={`w-full rounded-xl border border-l-4 ${borderLeft} p-3.5 text-left transition ${
                     selected
-                      ? 'border-teal-600 bg-teal-50/40 shadow-sm'
-                      : 'border-zinc-200 bg-white hover:border-zinc-300'
+                      ? 'border-blue-600 bg-blue-50/50 shadow-sm'
+                      : 'border-slate-200 bg-white hover:border-slate-300'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[11px] font-bold text-teal-800">{z.code}</span>
-                    <span className="rounded bg-zinc-100 px-2 py-0.5 text-[10px] font-bold text-slate-700">
+                    <span className="font-mono text-[11px] font-bold text-blue-700">{z.code}</span>
+                    <span className="rounded bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-700">
                       {z.category}
                     </span>
                   </div>
@@ -390,14 +390,14 @@ export function RegistryView({
           {/* Embedded Live Electronic Passport Inspector (Right 7 cols) */}
           <div className="xl:col-span-7">
             {activeZokii ? (
-              <div className="rounded-xl border border-zinc-200 bg-white p-5 shadow-xs space-y-4 text-xs sticky top-20">
-                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-zinc-100 pb-3.5">
+              <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs space-y-4 text-xs sticky top-20">
+                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-3.5">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono text-xs font-bold text-teal-700">
+                      <span className="font-mono text-xs font-bold text-blue-600">
                         {activeZokii.code}
                       </span>
-                      <span className="rounded bg-teal-50 px-2 py-0.5 text-[10px] font-bold text-teal-800 border border-teal-200">
+                      <span className="rounded bg-blue-50 px-2 py-0.5 text-[10px] font-bold text-blue-700 border border-blue-200">
                         {activeZokii.category}
                       </span>
                     </div>
@@ -422,7 +422,7 @@ export function RegistryView({
                             )
                           );
                         }}
-                        className="rounded-lg border border-zinc-300 bg-zinc-50 px-2.5 py-1.5 text-[11px] font-bold outline-none"
+                        className="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-[11px] font-bold outline-none"
                       >
                         <option value="normal">Штатно</option>
                         <option value="attention">Внимание</option>
@@ -433,7 +433,7 @@ export function RegistryView({
                     <button
                       type="button"
                       onClick={() => onOpenCard(activeZokii.id)}
-                      className="inline-flex items-center gap-1 rounded-lg border border-zinc-300 bg-white px-2.5 py-1.5 text-[11px] font-bold text-slate-700 hover:bg-zinc-50"
+                      className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-[11px] font-bold text-slate-700 hover:bg-slate-50"
                     >
                       <ExternalLink className="h-3.5 w-3.5" />
                       <span>Полная карточка</span>
@@ -524,18 +524,18 @@ export function RegistryView({
 
                 {/* Channels & SKZI summary */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  <div className="rounded-lg border border-zinc-200 p-3 space-y-2">
+                  <div className="rounded-lg border border-slate-200 p-3 space-y-2">
                     <div className="flex items-center gap-1.5 font-bold text-slate-800">
-                      <KeyRound className="h-3.5 w-3.5 text-teal-700" />
+                      <KeyRound className="h-3.5 w-3.5 text-blue-600" />
                       СКЗИ и ключи ({activeSkzi.length})
                     </div>
                     {activeSkzi.length === 0 ? (
                       <div className="text-slate-400">Нет привязанных СКЗИ</div>
                     ) : (
                       activeSkzi.map((s) => (
-                        <div key={s.id} className="rounded border border-zinc-100 bg-zinc-50 p-2">
+                        <div key={s.id} className="rounded border border-slate-100 bg-slate-50 p-2">
                           <div className="flex items-center justify-between">
-                            <span className="font-mono font-bold text-teal-800">{s.inventoryNo}</span>
+                            <span className="font-mono font-bold text-blue-700">{s.inventoryNo}</span>
                             <span className={`rounded border px-1.5 py-0.5 text-[9px] font-bold ${SKZI_KEY_STATUS_META[s.keyStatus].className}`}>
                               {daysUntil(s.certValidTo)} дн.
                             </span>
@@ -546,7 +546,7 @@ export function RegistryView({
                     )}
                   </div>
 
-                  <div className="rounded-lg border border-zinc-200 p-3 space-y-2">
+                  <div className="rounded-lg border border-slate-200 p-3 space-y-2">
                     <div className="flex items-center gap-1.5 font-bold text-slate-800">
                       <Activity className="h-3.5 w-3.5 text-amber-600" />
                       Инциденты и заявки ({activeTickets.length})
@@ -555,7 +555,7 @@ export function RegistryView({
                       <div className="text-slate-400">Обращений по объекту нет</div>
                     ) : (
                       activeTickets.slice(0, 3).map((t) => (
-                        <div key={t.id} className="rounded border border-zinc-100 bg-zinc-50 p-2">
+                        <div key={t.id} className="rounded border border-slate-100 bg-slate-50 p-2">
                           <div className="flex items-center justify-between">
                             <span className="font-mono font-bold text-slate-800">{t.id}</span>
                             <span className={`rounded border px-1.5 py-0.5 text-[9px] font-bold ${TICKET_STATUS_META[t.status].badgeClass}`}>
@@ -573,10 +573,10 @@ export function RegistryView({
           </div>
         </div>
       ) : (
-        <div className="overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-xs">
+        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
           <div tabIndex={0} role="region" aria-label="Таблица защищённых каналов связи" className="table-region max-h-[65vh]">
             <table className="w-full text-left text-xs text-slate-600">
-              <thead className="border-b border-zinc-200 bg-zinc-50 text-[11px] font-bold uppercase tracking-wider text-slate-700">
+              <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-700">
                 <tr>
                   <th className="p-3.5">Код / Канал КЗС</th>
                   <th className="p-3.5">Объект ЗОКИИ</th>
@@ -587,11 +587,11 @@ export function RegistryView({
                   <th className="p-3.5 text-right">Карточка</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-100">
+              <tbody className="divide-y divide-slate-100">
                 {filteredChannels.map((c) => (
-                  <tr key={c.id} className="hover:bg-zinc-50/80">
+                  <tr key={c.id} className="hover:bg-slate-50/80">
                     <td className="p-3.5">
-                      <div className="font-mono text-[11px] font-bold text-teal-800">{c.code}</div>
+                      <div className="font-mono text-[11px] font-bold text-blue-700">{c.code}</div>
                       <div className="font-bold text-slate-900">{c.name}</div>
                       <div className="text-[10px] text-slate-400">
                         {c.channelType} • {c.bandwidth}
@@ -638,7 +638,7 @@ export function RegistryView({
                       <button
                         type="button"
                         onClick={() => onOpenCard(c.zokiiId)}
-                        className="rounded-lg border border-zinc-300 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-700 hover:bg-zinc-50"
+                        className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-700 hover:bg-slate-50"
                       >
                         Схема
                       </button>
@@ -670,7 +670,7 @@ export function RegistryView({
                 value={zCode}
                 onChange={(e) => setZCode(e.target.value)}
                 placeholder="ЗОКИИ-АЗОВ-01"
-                className="w-full rounded-lg border border-zinc-300 px-3 py-2 outline-none focus:border-teal-600"
+                className="w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-blue-600"
               />
             </div>
             <div>
@@ -681,7 +681,7 @@ export function RegistryView({
                 id="z-cat"
                 value={zCategory}
                 onChange={(e) => setZCategory(e.target.value as ZokiiObject['category'])}
-                className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 outline-none"
+                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none"
               >
                 <option value="1 категория">1 категория</option>
                 <option value="2 категория">2 категория</option>
@@ -700,7 +700,7 @@ export function RegistryView({
               value={zName}
               onChange={(e) => setZName(e.target.value)}
               placeholder="ПС 110/35/10 кВ «Приморская»"
-              className="w-full rounded-lg border border-zinc-300 px-3 py-2 outline-none focus:border-teal-600"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-blue-600"
             />
           </div>
 
@@ -713,7 +713,7 @@ export function RegistryView({
                 id="z-branch"
                 value={zBranch}
                 onChange={(e) => setZBranch(e.target.value)}
-                className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 outline-none"
+                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none"
               >
                 {BRANCHES.map((b) => (
                   <option key={b} value={b}>
@@ -730,7 +730,7 @@ export function RegistryView({
                 id="z-resp"
                 value={zRespId}
                 onChange={(e) => setZRespId(e.target.value)}
-                className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 outline-none"
+                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none"
               >
                 {users.map((u) => (
                   <option key={u.id} value={u.id}>
@@ -751,7 +751,7 @@ export function RegistryView({
               value={zAddress}
               onChange={(e) => setZAddress(e.target.value)}
               placeholder="г. Азов, ул. Промышленная, 12"
-              className="w-full rounded-lg border border-zinc-300 px-3 py-2 outline-none"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 outline-none"
             />
           </div>
 
@@ -764,7 +764,7 @@ export function RegistryView({
               value={zScheme}
               onChange={(e) => setZScheme(e.target.value)}
               placeholder="Телемеханика ПС -> Криптошлюз -> ВОЛС -> ЦУС Ростов"
-              className="w-full rounded-lg border border-zinc-300 px-3 py-2 outline-none"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 outline-none"
             />
           </div>
 
@@ -777,7 +777,7 @@ export function RegistryView({
               rows={2}
               value={zDesc}
               onChange={(e) => setZDesc(e.target.value)}
-              className="w-full rounded-lg border border-zinc-300 px-3 py-2 outline-none"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 outline-none"
             />
           </div>
 
@@ -785,13 +785,13 @@ export function RegistryView({
             <button
               type="button"
               onClick={() => setZokiiModalOpen(false)}
-              className="rounded-lg border border-zinc-300 px-4 py-2 font-semibold text-slate-700 hover:bg-zinc-50"
+              className="rounded-lg border border-slate-300 px-4 py-2 font-semibold text-slate-700 hover:bg-slate-50"
             >
               Отмена
             </button>
             <button
               type="submit"
-              className="rounded-lg bg-teal-700 px-4 py-2 font-bold text-white hover:bg-teal-800"
+              className="rounded-lg bg-blue-600 px-4 py-2 font-bold text-white hover:bg-blue-700"
             >
               Сохранить объект ЗОКИИ
             </button>
@@ -818,7 +818,7 @@ export function RegistryView({
                 value={cCode}
                 onChange={(e) => setCCode(e.target.value)}
                 placeholder="КЗС-АЗОВ-02"
-                className="w-full rounded-lg border border-zinc-300 px-3 py-2 outline-none"
+                className="w-full rounded-lg border border-slate-300 px-3 py-2 outline-none"
               />
             </div>
             <div>
@@ -829,7 +829,7 @@ export function RegistryView({
                 id="c-zokii"
                 value={cZokiiId}
                 onChange={(e) => setCZokiiId(e.target.value)}
-                className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 outline-none"
+                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none"
               >
                 {zokii.map((z) => (
                   <option key={z.id} value={z.id}>
@@ -850,7 +850,7 @@ export function RegistryView({
               value={cName}
               onChange={(e) => setCName(e.target.value)}
               placeholder="Канал ТМ ПС «Приморская» — ЦУС"
-              className="w-full rounded-lg border border-zinc-300 px-3 py-2 outline-none"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 outline-none"
             />
           </div>
 
@@ -864,7 +864,7 @@ export function RegistryView({
                 required
                 value={cGateway}
                 onChange={(e) => setCGateway(e.target.value)}
-                className="w-full rounded-lg border border-zinc-300 px-3 py-2 outline-none"
+                className="w-full rounded-lg border border-slate-300 px-3 py-2 outline-none"
               />
             </div>
             <div>
@@ -876,7 +876,7 @@ export function RegistryView({
                 required
                 value={cIp}
                 onChange={(e) => setCIp(e.target.value)}
-                className="w-full rounded-lg border border-zinc-300 font-mono px-3 py-2 outline-none"
+                className="w-full rounded-lg border border-slate-300 font-mono px-3 py-2 outline-none"
               />
             </div>
           </div>
@@ -890,7 +890,7 @@ export function RegistryView({
                 id="c-type"
                 value={cType}
                 onChange={(e) => setCType(e.target.value)}
-                className="w-full rounded-lg border border-zinc-300 px-3 py-2 outline-none"
+                className="w-full rounded-lg border border-slate-300 px-3 py-2 outline-none"
               />
             </div>
             <div>
@@ -901,7 +901,7 @@ export function RegistryView({
                 id="c-bw"
                 value={cBandwidth}
                 onChange={(e) => setCBandwidth(e.target.value)}
-                className="w-full rounded-lg border border-zinc-300 px-3 py-2 outline-none"
+                className="w-full rounded-lg border border-slate-300 px-3 py-2 outline-none"
               />
             </div>
             <div>
@@ -914,7 +914,7 @@ export function RegistryView({
                 required
                 value={cCertExp}
                 onChange={(e) => setCCertExp(e.target.value)}
-                className="w-full rounded-lg border border-zinc-300 px-3 py-2 outline-none"
+                className="w-full rounded-lg border border-slate-300 px-3 py-2 outline-none"
               />
             </div>
           </div>
@@ -927,7 +927,7 @@ export function RegistryView({
               id="c-proto"
               value={cProto}
               onChange={(e) => setCProto(e.target.value)}
-              className="w-full rounded-lg border border-zinc-300 px-3 py-2 outline-none"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 outline-none"
             />
           </div>
 
@@ -935,7 +935,7 @@ export function RegistryView({
             <button
               type="button"
               onClick={() => setChannelModalOpen(false)}
-              className="rounded-lg border border-zinc-300 px-4 py-2 font-semibold text-slate-700 hover:bg-zinc-50"
+              className="rounded-lg border border-slate-300 px-4 py-2 font-semibold text-slate-700 hover:bg-slate-50"
             >
               Отмена
             </button>

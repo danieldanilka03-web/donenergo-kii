@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState } from 'react';
 import { CalendarClock, CheckCircle2, Plus, Trash2 } from 'lucide-react';
@@ -75,7 +75,7 @@ export function MaintenanceView({
 
   return (
     <div className="mx-auto max-w-7xl space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-zinc-200 bg-white p-4 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
         <div>
           <h2 className="text-base font-bold text-slate-900">
             План-график регламентного ТО и смены криптографических ключей
@@ -89,7 +89,7 @@ export function MaintenanceView({
           <button
             type="button"
             onClick={() => setModalOpen(true)}
-            className="flex items-center gap-1.5 rounded-lg bg-teal-700 px-3 py-2 text-xs font-bold text-white hover:bg-teal-800"
+            className="flex items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-2 text-xs font-bold text-white hover:bg-blue-700"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Запланировать работу</span>
@@ -111,11 +111,11 @@ export function MaintenanceView({
           return (
             <div
               key={m.id}
-              className={`flex flex-col justify-between rounded-xl border border-zinc-200 border-l-4 ${borderLeft} bg-white p-4 shadow-xs text-xs space-y-3`}
+              className={`flex flex-col justify-between rounded-xl border border-slate-200 border-l-4 ${borderLeft} bg-white p-4 shadow-xs text-xs space-y-3`}
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1 font-mono font-bold text-teal-800">
+                  <span className="inline-flex items-center gap-1 font-mono font-bold text-blue-700">
                     <CalendarClock className="h-3.5 w-3.5" />
                     {formatShortDate(m.scheduledDate)}
                   </span>
@@ -133,7 +133,7 @@ export function MaintenanceView({
                 {m.notes ? <p className="text-[11px] text-slate-500">{m.notes}</p> : null}
               </div>
 
-              <div className="flex items-center justify-between gap-2 border-t border-zinc-100 pt-3">
+              <div className="flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
                 <div className="text-[11px] text-slate-500">
                   Отв.: <strong className="text-slate-800">{m.responsibleName}</strong>
                 </div>
@@ -183,7 +183,7 @@ export function MaintenanceView({
               id="m-type"
               value={workType}
               onChange={(e) => setWorkType(e.target.value as MaintenanceWorkType)}
-              className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 outline-none"
+              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none"
             >
               {Object.entries(WORK_TYPE_LABELS).map(([k, label]) => (
                 <option key={k} value={k}>
@@ -203,7 +203,7 @@ export function MaintenanceView({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Плановая смена ключей ViPNet на ПС..."
-              className="w-full rounded-lg border border-zinc-300 px-3 py-2 outline-none"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 outline-none"
             />
           </div>
 
@@ -216,7 +216,7 @@ export function MaintenanceView({
                 id="m-zokii"
                 value={zokiiId}
                 onChange={(e) => setZokiiId(e.target.value)}
-                className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 outline-none"
+                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none"
               >
                 {zokii.map((z) => (
                   <option key={z.id} value={z.id}>
@@ -236,7 +236,7 @@ export function MaintenanceView({
                 required
                 value={scheduledDate}
                 onChange={(e) => setScheduledDate(e.target.value)}
-                className="w-full rounded-lg border border-zinc-300 px-3 py-2 outline-none"
+                className="w-full rounded-lg border border-slate-300 px-3 py-2 outline-none"
               />
             </div>
           </div>
@@ -249,7 +249,7 @@ export function MaintenanceView({
               id="m-resp"
               value={respId}
               onChange={(e) => setRespId(e.target.value)}
-              className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 outline-none"
+              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none"
             >
               {users.map((u) => (
                 <option key={u.id} value={u.id}>
@@ -268,7 +268,7 @@ export function MaintenanceView({
               rows={2}
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="w-full rounded-lg border border-zinc-300 px-3 py-2 outline-none"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 outline-none"
             />
           </div>
 
@@ -276,13 +276,13 @@ export function MaintenanceView({
             <button
               type="button"
               onClick={() => setModalOpen(false)}
-              className="rounded-lg border border-zinc-300 px-4 py-2 font-semibold text-slate-700 hover:bg-zinc-50"
+              className="rounded-lg border border-slate-300 px-4 py-2 font-semibold text-slate-700 hover:bg-slate-50"
             >
               Отмена
             </button>
             <button
               type="submit"
-              className="rounded-lg bg-teal-700 px-4 py-2 font-bold text-white hover:bg-teal-800"
+              className="rounded-lg bg-blue-600 px-4 py-2 font-bold text-white hover:bg-blue-700"
             >
               Добавить в график
             </button>

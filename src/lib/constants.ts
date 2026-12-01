@@ -14,50 +14,38 @@ export const ROLE_META: Record<
     label: string;
     shortLabel: string;
     badgeClass: string;
-    darkCardClass: string;
-    iconBgClass: string;
     description: string;
   }
 > = {
   admin: {
-    label: 'Администратор ИС',
+    label: 'Администратор',
     shortLabel: 'Админ',
-    badgeClass: 'bg-rose-50 text-rose-800 border-rose-300',
-    darkCardClass: 'border-rose-500/30 bg-rose-500/10 hover:bg-rose-500/20 text-zinc-100',
-    iconBgClass: 'bg-rose-600 text-white',
-    description: 'Полное управление реестрами, пользователями, ролями и параметрами системы',
+    badgeClass: 'bg-slate-100 text-slate-700 border-slate-200',
+    description: 'Управление пользователями, реестром ЗОКИИ, каналами и правами доступа',
   },
   security: {
     label: 'Специалист ИБ',
     shortLabel: 'ИБ',
-    badgeClass: 'bg-teal-50 text-teal-800 border-teal-300',
-    darkCardClass: 'border-teal-500/30 bg-teal-500/10 hover:bg-teal-500/20 text-zinc-100',
-    iconBgClass: 'bg-teal-600 text-white',
-    description: 'Контроль СКЗИ, ключей/сертификатов, ИБ-инцидентов и смены криптоключей',
+    badgeClass: 'bg-blue-50 text-blue-700 border-blue-200',
+    description: 'Контроль СКЗИ, ключей и сертификатов, ИБ-инциденты и аналитика',
   },
   operator: {
     label: 'Дежурный оператор',
     shortLabel: 'Оператор',
-    badgeClass: 'bg-amber-50 text-amber-800 border-amber-300',
-    darkCardClass: 'border-amber-500/30 bg-amber-500/10 hover:bg-amber-500/20 text-zinc-100',
-    iconBgClass: 'bg-amber-600 text-white',
-    description: 'Приём обращений и сигналов мониторинга, приоритеты, назначение исполнителей',
+    badgeClass: 'bg-amber-50 text-amber-700 border-amber-200',
+    description: 'Приём обращений и сигналов мониторинга, приоритеты и назначение исполнителей',
   },
   engineer: {
     label: 'Сетевой инженер',
     shortLabel: 'Инженер',
-    badgeClass: 'bg-cyan-50 text-cyan-800 border-cyan-300',
-    darkCardClass: 'border-cyan-500/30 bg-cyan-500/10 hover:bg-cyan-500/20 text-zinc-100',
-    iconBgClass: 'bg-cyan-600 text-white',
-    description: 'Настройка КЗС, выполнение назначенных заявок, ТО и восстановление связи',
+    badgeClass: 'bg-sky-50 text-sky-700 border-sky-200',
+    description: 'Настройка КЗС, выполнение назначенных заявок и регламентного ТО',
   },
   director: {
     label: 'Руководитель',
     shortLabel: 'Руководитель',
-    badgeClass: 'bg-zinc-100 text-zinc-800 border-zinc-300',
-    darkCardClass: 'border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-zinc-100',
-    iconBgClass: 'bg-emerald-600 text-white',
-    description: 'Аналитика надёжности и защищённости КИИ, SLA, проблемные участки, отчёты',
+    badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    description: 'Аналитика доступности каналов, статистика инцидентов и сводные отчёты',
   },
 };
 
@@ -77,25 +65,25 @@ export const DEMO_ACCOUNTS: Array<{
     role: 'security',
     name: 'Соколова Е. В.',
     email: 'sokolova@donenergo.ru',
-    department: 'Служба ИБ (Отдел КИИ)',
+    department: 'Служба ИБ',
   },
   {
     role: 'operator',
     name: 'Кузнецов Д. С.',
     email: 'kuznetsov@donenergo.ru',
-    department: 'ЦУС АО «Донэнерго»',
+    department: 'ЦУС',
   },
   {
     role: 'engineer',
     name: 'Морозов И. П.',
     email: 'morozov@donenergo.ru',
-    department: 'Ростовские ГЭС (РГЭС)',
+    department: 'РГЭС',
   },
   {
     role: 'director',
     name: 'Лебедев В. А.',
     email: 'lebedev@donenergo.ru',
-    department: 'Дирекция по ИТ и ИБ',
+    department: 'Дирекция по ИТ',
   },
 ];
 
@@ -104,72 +92,72 @@ export const TICKET_STATUS_META: Record<
   { label: string; badgeClass: string; colBg: string; dotClass: string }
 > = {
   new: {
-    label: 'Зарегистрирована',
-    badgeClass: 'bg-sky-50 text-sky-800 border-sky-200',
-    colBg: 'bg-zinc-100 border-zinc-200',
+    label: 'Новая',
+    badgeClass: 'bg-sky-50 text-sky-700 border-sky-200',
+    colBg: 'bg-slate-50 border-slate-200/80',
     dotClass: 'bg-sky-500',
   },
   assigned: {
     label: 'Назначена',
-    badgeClass: 'bg-teal-50 text-teal-800 border-teal-200',
-    colBg: 'bg-teal-50/40 border-teal-200',
-    dotClass: 'bg-teal-600',
+    badgeClass: 'bg-blue-50 text-blue-700 border-blue-200',
+    colBg: 'bg-slate-50 border-slate-200/80',
+    dotClass: 'bg-blue-500',
   },
   in_progress: {
     label: 'В работе',
-    badgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
-    colBg: 'bg-amber-50/40 border-amber-200',
+    badgeClass: 'bg-amber-50 text-amber-700 border-amber-200',
+    colBg: 'bg-slate-50 border-slate-200/80',
     dotClass: 'bg-amber-500',
   },
   review: {
-    label: 'Проверка связи',
-    badgeClass: 'bg-violet-50 text-violet-800 border-violet-200',
-    colBg: 'bg-violet-50/40 border-violet-200',
+    label: 'Проверка',
+    badgeClass: 'bg-violet-50 text-violet-700 border-violet-200',
+    colBg: 'bg-slate-50 border-slate-200/80',
     dotClass: 'bg-violet-500',
   },
   resolved: {
     label: 'Устранена',
-    badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
-    colBg: 'bg-emerald-50/40 border-emerald-200',
-    dotClass: 'bg-emerald-600',
+    badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    colBg: 'bg-slate-50 border-slate-200/80',
+    dotClass: 'bg-emerald-500',
   },
 };
 
 export const SEVERITY_META: Record<TicketSeverity, { label: string; className: string; borderClass: string }> = {
   critical: {
     label: 'Критическая',
-    className: 'bg-rose-50 text-rose-800 border-rose-200',
-    borderClass: 'border-l-rose-600',
+    className: 'bg-rose-50 text-rose-700 border-rose-200',
+    borderClass: 'border-l-rose-500',
   },
   high: {
     label: 'Высокая',
-    className: 'bg-amber-50 text-amber-800 border-amber-200',
-    borderClass: 'border-l-amber-500',
+    className: 'bg-amber-50 text-amber-700 border-amber-200',
+    borderClass: 'border-l-amber-400',
   },
   medium: {
     label: 'Средняя',
-    className: 'bg-sky-50 text-sky-800 border-sky-200',
-    borderClass: 'border-l-sky-500',
+    className: 'bg-sky-50 text-sky-700 border-sky-200',
+    borderClass: 'border-l-sky-400',
   },
   low: {
     label: 'Низкая',
-    className: 'bg-zinc-100 text-zinc-700 border-zinc-200',
-    borderClass: 'border-l-zinc-400',
+    className: 'bg-slate-100 text-slate-600 border-slate-200',
+    borderClass: 'border-l-slate-300',
   },
 };
 
 export const PRIORITY_META: Record<TicketPriority, { label: string; className: string }> = {
-  P1: { label: 'P1 — Экстренный (2 ч)', className: 'bg-rose-600 text-white' },
-  P2: { label: 'P2 — Высокий (6 ч)', className: 'bg-amber-600 text-white' },
-  P3: { label: 'P3 — Штатный (24 ч)', className: 'bg-teal-700 text-white' },
-  P4: { label: 'P4 — Плановый (72 ч)', className: 'bg-zinc-600 text-white' },
+  P1: { label: 'P1 • 2 ч', className: 'bg-rose-100 text-rose-800' },
+  P2: { label: 'P2 • 6 ч', className: 'bg-amber-100 text-amber-800' },
+  P3: { label: 'P3 • 24 ч', className: 'bg-blue-100 text-blue-800' },
+  P4: { label: 'P4 • 72 ч', className: 'bg-slate-100 text-slate-700' },
 };
 
 export const SKZI_KEY_STATUS_META: Record<SkziKeyStatus, { label: string; className: string }> = {
-  valid: { label: 'Действует', className: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
-  expiring: { label: 'Истекает < 30 дн.', className: 'bg-amber-50 text-amber-800 border-amber-200' },
-  expired: { label: 'Просрочен / блокировка', className: 'bg-rose-50 text-rose-800 border-rose-200' },
-  reserve: { label: 'Резерв (склад ИБ)', className: 'bg-zinc-100 text-zinc-700 border-zinc-200' },
+  valid: { label: 'Действует', className: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+  expiring: { label: 'Истекает', className: 'bg-amber-50 text-amber-700 border-amber-200' },
+  expired: { label: 'Просрочен', className: 'bg-rose-50 text-rose-700 border-rose-200' },
+  reserve: { label: 'Резерв', className: 'bg-slate-100 text-slate-600 border-slate-200' },
 };
 
 export const WORK_TYPE_LABELS: Record<MaintenanceWorkType, string> = {
@@ -180,10 +168,10 @@ export const WORK_TYPE_LABELS: Record<MaintenanceWorkType, string> = {
 };
 
 export const MAINTENANCE_STATUS_META: Record<MaintenanceStatus, { label: string; className: string }> = {
-  planned: { label: 'Запланировано', className: 'bg-sky-50 text-sky-800 border-sky-200' },
-  in_progress: { label: 'Выполняется', className: 'bg-amber-50 text-amber-800 border-amber-200' },
-  completed: { label: 'Выполнено', className: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
-  overdue: { label: 'Просрочено', className: 'bg-rose-50 text-rose-800 border-rose-200' },
+  planned: { label: 'Запланировано', className: 'bg-sky-50 text-sky-700 border-sky-200' },
+  in_progress: { label: 'Выполняется', className: 'bg-amber-50 text-amber-700 border-amber-200' },
+  completed: { label: 'Выполнено', className: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+  overdue: { label: 'Просрочено', className: 'bg-rose-50 text-rose-700 border-rose-200' },
 };
 
 export const TICKET_CATEGORIES = [
@@ -212,42 +200,42 @@ export const ROLE_TABS: Record<
   Array<{ id: string; label: string }>
 > = {
   admin: [
-    { id: 'dashboard', label: 'Центр управления' },
-    { id: 'registry', label: 'ЗОКИИ и каналы КЗС' },
+    { id: 'dashboard', label: 'Обзор' },
+    { id: 'registry', label: 'ЗОКИИ и каналы' },
     { id: 'tickets', label: 'Заявки и инциденты' },
     { id: 'skzi', label: 'СКЗИ и ключи' },
     { id: 'maintenance', label: 'Регламент и ТО' },
-    { id: 'analytics', label: 'Аналитика и отчёты' },
-    { id: 'users', label: 'Персонал и филиалы' },
+    { id: 'analytics', label: 'Аналитика' },
+    { id: 'users', label: 'Персонал' },
   ],
   security: [
-    { id: 'dashboard', label: 'Сводка ИБ' },
+    { id: 'dashboard', label: 'Обзор ИБ' },
     { id: 'skzi', label: 'СКЗИ и ключи' },
-    { id: 'registry', label: 'ЗОКИИ и каналы КЗС' },
-    { id: 'tickets', label: 'Инциденты и заявки' },
-    { id: 'maintenance', label: 'Смена ключей и ТО' },
-    { id: 'analytics', label: 'Аналитика защищённости' },
+    { id: 'registry', label: 'ЗОКИИ и каналы' },
+    { id: 'tickets', label: 'Инциденты' },
+    { id: 'maintenance', label: 'Смена ключей' },
+    { id: 'analytics', label: 'Аналитика' },
   ],
   operator: [
-    { id: 'dashboard', label: 'Пульт дежурного' },
-    { id: 'tickets', label: 'Диспетчерская заявок' },
-    { id: 'registry', label: 'ЗОКИИ и каналы КЗС' },
-    { id: 'maintenance', label: 'График ТО и ключей' },
+    { id: 'dashboard', label: 'Пульт' },
+    { id: 'tickets', label: 'Диспетчерская' },
+    { id: 'registry', label: 'ЗОКИИ и каналы' },
+    { id: 'maintenance', label: 'График ТО' },
     { id: 'analytics', label: 'Контроль SLA' },
   ],
   engineer: [
-    { id: 'dashboard', label: 'Рабочий стол' },
-    { id: 'tickets', label: 'Мои заявки и сбои' },
-    { id: 'registry', label: 'Карточки ЗОКИИ и КЗС' },
-    { id: 'skzi', label: 'Учёт СКЗИ на узлах' },
-    { id: 'maintenance', label: 'План ТО и работ' },
+    { id: 'dashboard', label: 'Обзор' },
+    { id: 'tickets', label: 'Мои задачи' },
+    { id: 'registry', label: 'Карточки ЗОКИИ' },
+    { id: 'skzi', label: 'Учёт СКЗИ' },
+    { id: 'maintenance', label: 'План ТО' },
   ],
   director: [
-    { id: 'dashboard', label: 'Исполнительная сводка' },
-    { id: 'analytics', label: 'Аналитика и отчёты' },
-    { id: 'registry', label: 'Реестр ЗОКИИ и КЗС' },
-    { id: 'skzi', label: 'Состояние СКЗИ' },
-    { id: 'tickets', label: 'Инциденты и SLA' },
-    { id: 'users', label: 'Структура филиалов' },
+    { id: 'dashboard', label: 'Сводка' },
+    { id: 'analytics', label: 'Аналитика' },
+    { id: 'registry', label: 'Реестр ЗОКИИ' },
+    { id: 'skzi', label: 'СКЗИ' },
+    { id: 'tickets', label: 'Инциденты' },
+    { id: 'users', label: 'Филиалы' },
   ],
 };

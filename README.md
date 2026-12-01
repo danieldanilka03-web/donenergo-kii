@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ДонЭнерго КИИ-Связь — ИС контроля защищённых каналов связи ЗОКИИ АО «Донэнерго»
 
-## Getting Started
+Веб-система для автоматизации процессов организации, эксплуатации и контроля защищённых каналов связи значимых объектов критической информационной инфраструктуры (ЗОКИИ) предприятия АО «Донэнерго» на стеке **Next.js (App Router) + Vercel + Neon Postgres**.
 
-First, run the development server:
+## Возможности системы
+- **Ролевая модель и авторизация (`bcrypt` + `JWT` в `httpOnly` cookie)**:
+  - **Администратор ИС** (`volkov@donenergo.ru`) — управление сотрудниками, подразделениями, ролями, реестром ЗОКИИ, каналами, СКЗИ и заявками.
+  - **Специалист ИБ** (`sokolova@donenergo.ru`) — контроль СКЗИ и ключевых носителей, сроков действия сертификатов, планирование смены ключей, ИБ-инциденты и аналитика защищённости.
+  - **Дежурный оператор** (`kuznetsov@donenergo.ru`) — приём обращений и сигналов мониторинга, назначение приоритетов (`P1–P4`) и исполнителей, контроль SLA.
+  - **Сетевой инженер** (`morozov@donenergo.ru`) — работа с электронными карточками ЗОКИИ и схемами подключения, выполнение назначенных заявок и регламентного ТО.
+  - **Руководитель** (`lebedev@donenergo.ru`) — аналитический модуль, доступность каналов, MTTR, рейтинг проблемных объектов, печать и экспорт сводных отчётов.
+  - Пароль для всех демо-аккаунтов: `demo1234` (доступен вход в 1 клик на экране авторизации).
+- **Реестр ЗОКИИ, КЗС и электронная карточка объекта**: паспорт, параметры шифрования (ГОСТ / IPsec / ViPNet / КриптоПро), SVG-схема подключения, ключи СКЗИ, история работ и инцидентов.
+- **Учёт СКЗИ и ключевых носителей**: инвентарные номера, формуляры ФСБ, контроль остатка дней до истечения сертификатов, перевыпуск ключей.
+- **Заявки, инциденты и стенд мониторинга КЗС**: канбан-доска и таблица, история переходов, эмуляция сигналов мониторинга (`/api/monitoring`), уведомления о критических событиях.
+- **Аналитика и отчёты**: показатели доступности, категории дефектов, рейтинг проблемных ЗОКИИ, выгрузка в CSV и печать.
 
+## Запуск на Vercel + Neon
+1. Загрузите папку `donenergo-kii` в GitHub-репозиторий и импортируйте проект в Vercel (`Framework Preset: Next.js`).
+2. В проекте Vercel подключите базу данных **Neon Postgres** (Storage / Marketplace → Neon → Connect Project). Переменная `DATABASE_URL` добавится автоматически.
+3. В Settings → Environment Variables добавьте `JWT_SECRET` (любая длинная случайная строка).
+4. Выполните Redeploy. При первом обращении к `/api/auth` таблицы `users` и `collections` и демо-данные создадутся в Neon автоматически (см. также `schema.sql`).
+
+## Локальный запуск
 ```bash
+npm install
+cp .env.example .env.local
+# Укажите DATABASE_URL (или запускайте в dev-режиме с автоматическим in-memory хранилищем)
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

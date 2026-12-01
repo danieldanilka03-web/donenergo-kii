@@ -10,7 +10,7 @@ import {
   ShieldCheck,
   TrendingUp,
 } from 'lucide-react';
-import { SEVERITY_META, SKZI_KEY_STATUS_META } from '@/lib/constants';
+import { SEVERITY_META } from '@/lib/constants';
 import { daysUntil, exportCsv } from '@/lib/client-utils';
 import type { AppDataset } from '@/types/domain';
 
@@ -61,7 +61,6 @@ export function AnalyticsView({ data }: AnalyticsViewProps) {
       low: data.tickets.filter((t) => t.severity === 'low').length,
     };
 
-    // Problem ZOKII ranking
     const zokiiRanking = data.zokii
       .map((z) => {
         const zTickets = data.tickets.filter((t) => t.zokiiId === z.id);
@@ -100,6 +99,10 @@ export function AnalyticsView({ data }: AnalyticsViewProps) {
     };
   }, [data]);
 
+  const totalSkzi = Math.max(1, data.skzi.length);
+  const validPct = Math.round(((stats.validCerts + stats.reserveCerts) / totalSkzi) * 100);
+  const expiringPct = Math.round((stats.expiringCerts / totalSkzi) * 100);
+
   const handleExportReport = () => {
     exportCsv(
       'donenergo-kii-analytics-report.csv',
@@ -130,111 +133,118 @@ export function AnalyticsView({ data }: AnalyticsViewProps) {
 
   return (
     <div className="mx-auto max-w-7xl space-y-5">
-      {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
-        <div>
-          <h2 className="text-lg font-bold text-slate-900">
-            Аналитический модуль надёжности и защищённости каналов КИИ
-          </h2>
-          <p className="text-xs text-slate-500">
-            Оценка доступности КЗС, статистика инцидентов и MTTR, контроль сертификатов и выявление проблемных участков сети АО «Донэнерго»
-          </p>
-        </div>
-
-        <div className="no-print flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => window.print()}
-            className="flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
-          >
-            <Printer className="h-4 w-4 text-slate-600" />
-            <span>Печать отчёта</span>
-          </button>
-          <button
-            type="button"
-            onClick={handleExportReport}
-            className="flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-indigo-700"
-          >
-            <Download className="h-4 w-4" />
-            <span>Сводный отчёт CSV</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Top KPI */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-          <div className="flex items-center justify-between text-xs text-slate-500">
-            <span className="font-semibold">Доступность КЗС</span>
-            <TrendingUp className="h-4 w-4 text-emerald-600" />
+      {/* Dark Executive Header */}
+      <div className="blueprint-grid rounded-xl border border-slate-800 p-5 text-white shadow-xs space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div className="font-mono text-[10px] uppercase tracking-widest text-teal-400">
+              Исполнительная аналитика КИИ • АО «Донэнерго»
+            </div>
+            <h2 className="mt-1 text-lg font-bold text-white">
+              Оценка надёжности, доступности каналов и состояния СКЗИ
+            </h2>
           </div>
-          <div className="mt-1.5 text-2xl font-black text-emerald-600">{stats.avgUptime}%</div>
-          <div className="mt-1 text-[11px] text-slate-500">Целевой порог SLA: 99.50%</div>
-        </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-          <div className="flex items-center justify-between text-xs text-slate-500">
-            <span className="font-semibold">Инцидентов зарегистрировано</span>
-            <AlertTriangle className="h-4 w-4 text-amber-500" />
-          </div>
-          <div className="mt-1.5 text-2xl font-black text-slate-900">{stats.incidentsCount}</div>
-          <div className="mt-1 text-[11px] text-slate-500">
-            Всего заявок и инцидентов: {data.tickets.length}
+          <div className="no-print flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-semibold text-zinc-200 hover:bg-slate-800"
+            >
+              <Printer className="h-3.5 w-3.5" />
+              <span>Печать отчёта</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleExportReport}
+              className="flex items-center gap-1.5 rounded-lg bg-teal-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-teal-500"
+            >
+              <Download className="h-3.5 w-3.5" />
+              <span>Экспорт сводки CSV</span>
+            </button>
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-          <div className="flex items-center justify-between text-xs text-slate-500">
-            <span className="font-semibold">Среднее время устранения (MTTR)</span>
-            <BarChart3 className="h-4 w-4 text-indigo-600" />
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="rounded-lg border border-slate-800 bg-slate-950/70 p-3.5">
+            <div className="flex items-center justify-between text-[11px] text-slate-400">
+              <span>Доступность КЗС</span>
+              <TrendingUp className="h-3.5 w-3.5 text-teal-400" />
+            </div>
+            <div className="mt-1 text-2xl font-black text-teal-400">{stats.avgUptime}%</div>
+            <div className="text-[10px] text-slate-400">Норматив SLA: 99.50%</div>
           </div>
-          <div className="mt-1.5 text-2xl font-black text-indigo-700">{stats.avgMttr} ч</div>
-          <div className="mt-1 text-[11px] text-emerald-700">В пределах норматива восстановления</div>
-        </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-          <div className="flex items-center justify-between text-xs text-slate-500">
-            <span className="font-semibold">Актуальность ключей СКЗИ</span>
-            <KeyRound className="h-4 w-4 text-indigo-600" />
+          <div className="rounded-lg border border-slate-800 bg-slate-950/70 p-3.5">
+            <div className="flex items-center justify-between text-[11px] text-slate-400">
+              <span>Инцидентов</span>
+              <AlertTriangle className="h-3.5 w-3.5 text-amber-400" />
+            </div>
+            <div className="mt-1 text-2xl font-black text-white">{stats.incidentsCount}</div>
+            <div className="text-[10px] text-slate-400">Всего обращений: {data.tickets.length}</div>
           </div>
-          <div className="mt-1.5 text-2xl font-black text-slate-900">
-            {stats.validCerts + stats.reserveCerts} / {data.skzi.length}
+
+          <div className="rounded-lg border border-slate-800 bg-slate-950/70 p-3.5">
+            <div className="flex items-center justify-between text-[11px] text-slate-400">
+              <span>Среднее MTTR</span>
+              <BarChart3 className="h-3.5 w-3.5 text-cyan-400" />
+            </div>
+            <div className="mt-1 text-2xl font-black text-cyan-300">{stats.avgMttr} ч</div>
+            <div className="text-[10px] text-emerald-400">В пределах регламента</div>
           </div>
-          <div className="mt-1 text-[11px] text-rose-600 font-semibold">
-            Просрочено: {stats.expiredCerts} • Истекает: {stats.expiringCerts}
+
+          <div className="rounded-lg border border-slate-800 bg-slate-950/70 p-3.5">
+            <div className="flex items-center justify-between text-[11px] text-slate-400">
+              <span>Актуальность СКЗИ</span>
+              <KeyRound className="h-3.5 w-3.5 text-teal-400" />
+            </div>
+            <div className="mt-1 text-2xl font-black text-white">
+              {stats.validCerts + stats.reserveCerts} / {data.skzi.length}
+            </div>
+            <div className="text-[10px] text-rose-400">
+              Просрочено: {stats.expiredCerts} • Истекает: {stats.expiringCerts}
+            </div>
           </div>
         </div>
       </div>
 
       {/* Charts Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        {/* Channel Availability Bar Chart */}
-        <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
-          <h3 className="mb-4 text-xs font-bold uppercase tracking-wider text-slate-600">
-            Доступность защищённых каналов связи (%)
-          </h3>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        {/* Channel Availability Bar Chart (7 cols) */}
+        <div className="lg:col-span-7 rounded-xl border border-zinc-200 bg-white p-5 shadow-xs">
+          <div className="mb-4 flex items-center justify-between">
+            <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-slate-600">
+              Доступность каналов связи (порог SLA 99.5%)
+            </h3>
+          </div>
           <div className="space-y-3">
             {data.channels.map((ch) => {
               const barColor =
                 ch.status === 'active'
-                  ? 'bg-emerald-500'
+                  ? 'bg-teal-600'
                   : ch.status === 'degraded'
                   ? 'bg-amber-500'
-                  : 'bg-rose-500';
+                  : 'bg-rose-600';
               const widthPct = Math.max(15, Math.min(100, (ch.uptimePercent - 95) * 20));
               return (
                 <div key={ch.id} className="text-xs">
                   <div className="mb-1 flex items-center justify-between">
                     <span className="font-semibold text-slate-800 truncate pr-2">
-                      <span className="font-mono text-indigo-700 mr-1.5">{ch.code}</span>
+                      <span className="font-mono text-teal-800 mr-1.5">{ch.code}</span>
                       {ch.zokiiName}
                     </span>
                     <span className="font-mono font-bold text-slate-900 shrink-0">
                       {ch.uptimePercent}%
                     </span>
                   </div>
-                  <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
-                    <div className={`h-full rounded-full ${barColor}`} style={{ width: `${widthPct}%` }} />
+                  <div className="relative h-2.5 w-full overflow-hidden rounded bg-zinc-100">
+                    <div className={`h-full rounded ${barColor}`} style={{ width: `${widthPct}%` }} />
+                    {/* 99.5% threshold line at 90% width ((99.5-95)*20) */}
+                    <div
+                      title="Норматив SLA 99.5%"
+                      className="absolute inset-y-0 w-0.5 bg-slate-900/50"
+                      style={{ left: '90%' }}
+                    />
                   </div>
                 </div>
               );
@@ -242,131 +252,167 @@ export function AnalyticsView({ data }: AnalyticsViewProps) {
           </div>
         </div>
 
-        {/* Incident Types & Severity Breakdown */}
-        <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm space-y-5">
+        {/* SVG Ring Chart for SKZI + Severity Breakdown (5 cols) */}
+        <div className="lg:col-span-5 rounded-xl border border-zinc-200 bg-white p-5 shadow-xs space-y-5">
           <div>
-            <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-slate-600">
-              Распределение обращений по категориям
+            <h3 className="mb-3 font-mono text-xs font-bold uppercase tracking-wider text-slate-600">
+              Состояние сертификатов и ключей СКЗИ
             </h3>
-            <div className="space-y-2.5">
-              {stats.categories.map(([cat, count]) => {
-                const pct = Math.round((count / Math.max(1, data.tickets.length)) * 100);
-                return (
-                  <div key={cat} className="text-xs">
-                    <div className="mb-1 flex items-center justify-between gap-2">
-                      <span className="truncate font-medium text-slate-700">{cat}</span>
-                      <span className="font-bold text-slate-900 shrink-0">
-                        {count} ({pct}%)
-                      </span>
-                    </div>
-                    <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
-                      <div className="h-full rounded-full bg-indigo-600" style={{ width: `${pct}%` }} />
-                    </div>
-                  </div>
-                );
-              })}
+            <div className="flex items-center gap-5">
+              <svg viewBox="0 0 120 120" className="h-28 w-28 shrink-0" role="img" aria-label="Диаграмма состояния сертификатов СКЗИ">
+                <circle cx="60" cy="60" r="44" fill="none" stroke="#e11d48" strokeWidth="16" />
+                <circle
+                  cx="60"
+                  cy="60"
+                  r="44"
+                  fill="none"
+                  stroke="#f59e0b"
+                  strokeWidth="16"
+                  strokeDasharray={`${((validPct + expiringPct) / 100) * 276.46} 276.46`}
+                  transform="rotate(-90 60 60)"
+                />
+                <circle
+                  cx="60"
+                  cy="60"
+                  r="44"
+                  fill="none"
+                  stroke="#0f766e"
+                  strokeWidth="16"
+                  strokeDasharray={`${(validPct / 100) * 276.46} 276.46`}
+                  transform="rotate(-90 60 60)"
+                />
+                <text x="60" y="64" textAnchor="middle" fill="#0f172a" fontSize="16" fontWeight="800">
+                  {validPct}%
+                </text>
+              </svg>
+
+              <div className="space-y-1.5 text-xs flex-1">
+                <div className="flex items-center justify-between">
+                  <span className="flex items-center gap-1.5">
+                    <span className="h-2.5 w-2.5 rounded-xs bg-teal-700" /> Действуют / резерв
+                  </span>
+                  <strong className="font-mono">{stats.validCerts + stats.reserveCerts}</strong>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="flex items-center gap-1.5">
+                    <span className="h-2.5 w-2.5 rounded-xs bg-amber-500" /> Истекают (&le;30д)
+                  </span>
+                  <strong className="font-mono">{stats.expiringCerts}</strong>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="flex items-center gap-1.5">
+                    <span className="h-2.5 w-2.5 rounded-xs bg-rose-600" /> Просрочены
+                  </span>
+                  <strong className="font-mono">{stats.expiredCerts}</strong>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div className="border-t border-slate-100 pt-4">
-            <h4 className="mb-2.5 text-xs font-bold uppercase tracking-wider text-slate-600">
-              Критичность инцидентов и состояние сертификатов СКЗИ
+          <div className="border-t border-zinc-100 pt-4">
+            <h4 className="mb-2.5 font-mono text-xs font-bold uppercase tracking-wider text-slate-600">
+              Критичность инцидентов и заявок
             </h4>
-            <div className="grid grid-cols-2 gap-2.5 text-xs">
+            <div className="grid grid-cols-2 gap-2 text-xs">
               {(Object.keys(stats.severityCounts) as Array<keyof typeof stats.severityCounts>).map(
                 (sev) => (
                   <div
                     key={sev}
-                    className={`flex items-center justify-between rounded-xl border px-3 py-2 ${SEVERITY_META[sev].className}`}
+                    className={`flex items-center justify-between rounded-lg border px-3 py-2 ${SEVERITY_META[sev].className}`}
                   >
                     <span className="font-semibold">{SEVERITY_META[sev].label}</span>
-                    <strong className="text-sm">{stats.severityCounts[sev]}</strong>
+                    <strong className="font-mono text-sm">{stats.severityCounts[sev]}</strong>
                   </div>
                 )
               )}
-            </div>
-            <div className="mt-3 flex flex-wrap gap-2 text-[11px]">
-              <span className={`rounded-full border px-2.5 py-0.5 font-bold ${SKZI_KEY_STATUS_META.valid.className}`}>
-                Действуют: {stats.validCerts}
-              </span>
-              <span className={`rounded-full border px-2.5 py-0.5 font-bold ${SKZI_KEY_STATUS_META.expiring.className}`}>
-                Истекают: {stats.expiringCerts}
-              </span>
-              <span className={`rounded-full border px-2.5 py-0.5 font-bold ${SKZI_KEY_STATUS_META.expired.className}`}>
-                Просрочены: {stats.expiredCerts}
-              </span>
-              <span className={`rounded-full border px-2.5 py-0.5 font-bold ${SKZI_KEY_STATUS_META.reserve.className}`}>
-                Резерв: {stats.reserveCerts}
-              </span>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Problem ZOKII & Segments Ranking */}
-      <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
-        <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
-          <div className="flex items-center gap-2">
-            <ShieldCheck className="h-4 w-4 text-indigo-600" />
-            <h3 className="text-sm font-bold text-slate-900">
-              Рейтинг наиболее проблемных объектов ЗОКИИ и участков сети
-            </h3>
+      {/* Categories & Problem ZOKII Ranking */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div className="lg:col-span-5 rounded-xl border border-zinc-200 bg-white p-5 shadow-xs">
+          <h3 className="mb-3 font-mono text-xs font-bold uppercase tracking-wider text-slate-600">
+            Типы инцидентов и заявок
+          </h3>
+          <div className="space-y-2.5">
+            {stats.categories.map(([cat, count]) => {
+              const pct = Math.round((count / Math.max(1, data.tickets.length)) * 100);
+              return (
+                <div key={cat} className="text-xs">
+                  <div className="mb-1 flex items-center justify-between gap-2">
+                    <span className="truncate font-medium text-slate-700">{cat}</span>
+                    <span className="font-mono font-bold text-slate-900 shrink-0">
+                      {count} ({pct}%)
+                    </span>
+                  </div>
+                  <div className="h-2 w-full overflow-hidden rounded bg-zinc-100">
+                    <div className="h-full rounded bg-slate-800" style={{ width: `${pct}%` }} />
+                  </div>
+                </div>
+              );
+            })}
           </div>
-          <span className="text-[11px] text-slate-400">Отсортировано по индексу риска</span>
         </div>
 
-        <div tabIndex={0} role="region" aria-label="Рейтинг проблемных объектов ЗОКИИ" className="table-region">
-          <table className="w-full text-left text-xs text-slate-600">
-            <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-700">
-              <tr>
-                <th className="p-3.5">Объект ЗОКИИ</th>
-                <th className="p-3.5">Филиал / участок</th>
-                <th className="p-3.5">Доступность</th>
-                <th className="p-3.5">Активные инциденты</th>
-                <th className="p-3.5">Проблемные КЗС</th>
-                <th className="p-3.5">СКЗИ (&le; 30 дн.)</th>
-                <th className="p-3.5 text-right">Индекс риска</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100">
-              {stats.zokiiRanking.map((row) => (
-                <tr key={row.zokii.id} className="hover:bg-slate-50/80">
-                  <td className="p-3.5">
-                    <div className="font-mono text-[11px] font-bold text-indigo-700">
-                      {row.zokii.code}
-                    </div>
-                    <div className="font-bold text-slate-900">{row.zokii.name}</div>
-                  </td>
-                  <td className="p-3.5">{row.zokii.branch}</td>
-                  <td className="p-3.5 font-bold text-slate-900">{row.zokii.availability}%</td>
-                  <td className="p-3.5">
-                    <span className={row.openTickets > 0 ? 'font-bold text-rose-600' : 'text-slate-500'}>
-                      {row.openTickets} (всего {row.totalTickets})
-                    </span>
-                  </td>
-                  <td className="p-3.5">
-                    <span className={row.downCount > 0 ? 'font-bold text-rose-600' : 'text-emerald-700'}>
-                      {row.downCount}
-                    </span>
-                  </td>
-                  <td className="p-3.5">{row.expiredSkzi}</td>
-                  <td className="p-3.5 text-right">
-                    <span
-                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
-                        row.riskScore >= 40
-                          ? 'bg-rose-100 text-rose-800'
-                          : row.riskScore >= 15
-                          ? 'bg-amber-100 text-amber-800'
-                          : 'bg-emerald-100 text-emerald-800'
-                      }`}
-                    >
-                      {row.riskScore} б.
-                    </span>
-                  </td>
+        <div className="lg:col-span-7 overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-xs">
+          <div className="flex items-center justify-between border-b border-zinc-100 px-5 py-3.5">
+            <div className="flex items-center gap-2">
+              <ShieldCheck className="h-4 w-4 text-teal-700" />
+              <h3 className="text-sm font-bold text-slate-900">
+                Проблемные объекты ЗОКИИ и участки сети
+              </h3>
+            </div>
+            <span className="font-mono text-[10px] text-slate-400">Ранжирование по индексу риска</span>
+          </div>
+
+          <div tabIndex={0} role="region" aria-label="Рейтинг проблемных объектов ЗОКИИ" className="table-region">
+            <table className="w-full text-left text-xs text-slate-600">
+              <thead className="border-b border-zinc-200 bg-zinc-50 text-[11px] font-bold uppercase tracking-wider text-slate-700">
+                <tr>
+                  <th className="p-3">Объект ЗОКИИ</th>
+                  <th className="p-3">Доступность</th>
+                  <th className="p-3">Инциденты</th>
+                  <th className="p-3">СКЗИ (&le;30д)</th>
+                  <th className="p-3 text-right">Риск</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="divide-y divide-zinc-100">
+                {stats.zokiiRanking.map((row) => (
+                  <tr key={row.zokii.id} className="hover:bg-zinc-50/80">
+                    <td className="p-3">
+                      <div className="font-mono text-[10px] font-bold text-teal-800">
+                        {row.zokii.code}
+                      </div>
+                      <div className="font-bold text-slate-900">{row.zokii.name}</div>
+                      <div className="text-[10px] text-slate-400">{row.zokii.branch}</div>
+                    </td>
+                    <td className="p-3 font-mono font-bold text-slate-900">{row.zokii.availability}%</td>
+                    <td className="p-3">
+                      <span className={row.openTickets > 0 ? 'font-bold text-rose-600' : 'text-slate-500'}>
+                        {row.openTickets} откр. / {row.totalTickets}
+                      </span>
+                    </td>
+                    <td className="p-3 font-mono">{row.expiredSkzi}</td>
+                    <td className="p-3 text-right">
+                      <span
+                        className={`rounded px-2 py-0.5 font-mono text-[11px] font-bold ${
+                          row.riskScore >= 40
+                            ? 'bg-rose-100 text-rose-800'
+                            : row.riskScore >= 15
+                            ? 'bg-amber-100 text-amber-800'
+                            : 'bg-emerald-100 text-emerald-800'
+                        }`}
+                      >
+                        {row.riskScore}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </div>

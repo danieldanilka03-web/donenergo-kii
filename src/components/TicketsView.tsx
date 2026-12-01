@@ -51,6 +51,7 @@ export function TicketsView({
 }: TicketsViewProps) {
   const [viewMode, setViewMode] = useState<'kanban' | 'table'>('kanban');
   const [typeFilter, setTypeFilter] = useState<'all' | TicketType>('all');
+  const [priorityFilter, setPriorityFilter] = useState<'all' | TicketPriority>('all');
   const [onlyMine, setOnlyMine] = useState(user.role === 'engineer');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -58,7 +59,6 @@ export function TicketsView({
   const [detailTicket, setDetailTicket] = useState<Ticket | null>(null);
   const [resolutionText, setResolutionText] = useState('');
 
-  // Create form
   const [tType, setTType] = useState<TicketType>('incident');
   const [tTitle, setTTitle] = useState('');
   const [tZokiiId, setTZokiiId] = useState(zokii[0]?.id || '');
@@ -75,6 +75,7 @@ export function TicketsView({
     const q = searchQuery.trim().toLowerCase();
     return tickets.filter((t) => {
       if (typeFilter !== 'all' && t.type !== typeFilter) return false;
+      if (priorityFilter !== 'all' && t.priority !== priorityFilter) return false;
       if (onlyMine && t.assigneeId !== user.id && t.authorId !== user.id) return false;
       if (!q) return true;
       return (
@@ -85,7 +86,7 @@ export function TicketsView({
         t.assigneeName.toLowerCase().includes(q)
       );
     });
-  }, [tickets, typeFilter, onlyMine, searchQuery, user.id]);
+  }, [tickets, typeFilter, priorityFilter, onlyMine, searchQuery, user.id]);
 
   const handleCreateTicket = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -180,38 +181,38 @@ export function TicketsView({
 
   return (
     <div className="mx-auto max-w-7xl space-y-4">
-      {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+      {/* Header + Priority Quick Strip */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-zinc-200 bg-white p-4 shadow-xs">
         <div>
-          <h2 className="text-lg font-bold text-slate-900">
-            Управление заявками на обслуживание и инцидентами КЗС
+          <h2 className="text-base font-bold text-slate-900">
+            Диспетчерская заявок на обслуживание и инцидентов КЗС
           </h2>
           <p className="text-xs text-slate-500">
-            Регистрация обращений, определение приоритета дежурным оператором, контроль SLA и восстановления связи
+            Определение приоритета дежурным оператором, назначение исполнителей и контроль SLA восстановления
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-1 text-xs">
+          <div className="inline-flex rounded-lg border border-zinc-200 bg-zinc-100 p-1 text-xs">
             <button
               type="button"
               onClick={() => setViewMode('kanban')}
-              className={`flex items-center gap-1 rounded-lg px-2.5 py-1 font-bold transition ${
+              className={`flex items-center gap-1 rounded-md px-2.5 py-1 font-bold transition ${
                 viewMode === 'kanban' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500'
               }`}
             >
               <Kanban className="h-3.5 w-3.5" />
-              Канбан
+              Этапы
             </button>
             <button
               type="button"
               onClick={() => setViewMode('table')}
-              className={`flex items-center gap-1 rounded-lg px-2.5 py-1 font-bold transition ${
+              className={`flex items-center gap-1 rounded-md px-2.5 py-1 font-bold transition ${
                 viewMode === 'table' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500'
               }`}
             >
               <List className="h-3.5 w-3.5" />
-              Таблица
+              Реестр
             </button>
           </div>
 
@@ -219,17 +220,17 @@ export function TicketsView({
             <button
               type="button"
               onClick={() => setCreateOpen(true)}
-              className="flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-indigo-700"
+              className="flex items-center gap-1.5 rounded-lg bg-teal-700 px-3 py-2 text-xs font-bold text-white hover:bg-teal-800"
             >
-              <Plus className="h-4 w-4" />
-              <span>Новое обращение / инцидент</span>
+              <Plus className="h-3.5 w-3.5" />
+              <span>Новое обращение</span>
             </button>
           ) : null}
         </div>
       </div>
 
-      {/* Filters */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm text-xs">
+      {/* Filters & Priority Pills */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-zinc-200 bg-white p-3.5 shadow-xs text-xs">
         <div className="flex flex-wrap items-center gap-2">
           <div className="relative">
             <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-400" />
@@ -239,7 +240,7 @@ export function TicketsView({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Поиск по ID, ЗОКИИ, каналу..."
-              className="w-60 rounded-xl border border-slate-300 bg-slate-50 py-1.5 pl-8 pr-3 outline-none focus:border-indigo-500 focus:bg-white"
+              className="w-56 rounded-lg border border-zinc-300 bg-zinc-50 py-1.5 pl-8 pr-3 outline-none focus:border-teal-600 focus:bg-white"
             />
           </div>
 
@@ -247,51 +248,68 @@ export function TicketsView({
             aria-label="Тип обращения"
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value as 'all' | TicketType)}
-            className="rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-1.5 font-medium outline-none"
+            className="rounded-lg border border-zinc-300 bg-zinc-50 px-2.5 py-1.5 font-medium outline-none"
           >
             <option value="all">Все типы ({tickets.length})</option>
             <option value="incident">Инциденты и сбои</option>
             <option value="request">Заявки на настройку/ТО</option>
           </select>
 
-          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 font-semibold text-slate-700">
+          <div className="flex items-center gap-1">
+            {(['all', 'P1', 'P2', 'P3', 'P4'] as const).map((p) => (
+              <button
+                key={p}
+                type="button"
+                onClick={() => setPriorityFilter(p)}
+                className={`rounded-md px-2 py-1 text-[11px] font-bold transition ${
+                  priorityFilter === p
+                    ? 'bg-slate-900 text-white'
+                    : 'bg-zinc-100 text-slate-600 hover:bg-zinc-200'
+                }`}
+              >
+                {p === 'all' ? 'Все SLA' : p}
+              </button>
+            ))}
+          </div>
+
+          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 font-semibold text-slate-700">
             <input
               type="checkbox"
               checked={onlyMine}
               onChange={(e) => setOnlyMine(e.target.checked)}
-              className="accent-indigo-600"
+              className="accent-teal-700"
             />
-            <span>Только мои задачи</span>
+            <span>Мои задачи</span>
           </label>
         </div>
 
-        <div className="text-[11px] font-semibold text-slate-500">
-          Найдено: <strong className="text-slate-900">{filteredTickets.length}</strong>
+        <div className="font-mono text-[11px] font-bold text-slate-500">
+          Показано: <strong className="text-slate-900">{filteredTickets.length}</strong>
         </div>
       </div>
 
       {/* Kanban or Table */}
       {viewMode === 'kanban' ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-3.5">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-3">
           {KANBAN_COLS.map((colStatus) => {
             const meta = TICKET_STATUS_META[colStatus];
             const items = filteredTickets.filter((t) => t.status === colStatus);
             return (
               <div
                 key={colStatus}
-                className={`flex min-h-[420px] flex-col rounded-2xl border p-3 ${meta.colBg}`}
+                className={`flex min-h-[420px] flex-col rounded-xl border p-2.5 ${meta.colBg}`}
               >
-                <div className="mb-3 flex items-center justify-between border-b border-slate-300/60 pb-2">
+                <div className="mb-2.5 flex items-center justify-between border-b border-zinc-300/70 pb-2">
                   <span className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-slate-800">
-                    <span className={`h-2.5 w-2.5 rounded-full ${meta.dotClass}`} />
+                    <span className={`h-2 w-2 rounded-full ${meta.dotClass}`} />
                     {meta.label}
                   </span>
-                  <span className="rounded-full bg-white px-2 py-0.5 text-[11px] font-bold text-slate-700 shadow-xs">
+                  <span className="rounded bg-white px-1.5 py-0.5 font-mono text-[11px] font-bold text-slate-700">
                     {items.length}
                   </span>
                 </div>
 
-                <div className="flex-1 space-y-2.5 overflow-y-auto pr-0.5 custom-scroll">
+                <div className="flex-1 space-y-2 overflow-y-auto pr-0.5 custom-scroll">
                   {items.map((t) => {
                     const sev = SEVERITY_META[t.severity];
                     const pri = PRIORITY_META[t.priority];
@@ -302,13 +320,13 @@ export function TicketsView({
                     return (
                       <article
                         key={t.id}
-                        className="rounded-2xl border border-slate-200 bg-white p-3 shadow-xs transition hover:shadow-md text-xs space-y-2"
+                        className={`rounded-lg border border-zinc-200 border-l-4 ${sev.borderClass} bg-white p-3 shadow-xs transition hover:shadow-sm text-xs space-y-2`}
                       >
                         <div className="flex items-center justify-between gap-1">
-                          <span className="font-mono text-[11px] font-bold text-indigo-700">
+                          <span className="font-mono text-[11px] font-bold text-teal-800">
                             {t.id}
                           </span>
-                          <span className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${pri.className}`}>
+                          <span className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-bold ${pri.className}`}>
                             {t.priority}
                           </span>
                         </div>
@@ -319,36 +337,35 @@ export function TicketsView({
                             setDetailTicket(t);
                             setResolutionText(t.resolutionNotes || '');
                           }}
-                          className="text-left font-bold text-slate-900 hover:text-indigo-700 leading-snug block w-full"
+                          className="text-left font-bold text-slate-900 hover:text-teal-800 leading-snug block w-full"
                         >
                           {t.title}
                         </button>
 
                         <div className="flex flex-wrap gap-1">
-                          <span className={`rounded-full border px-2 py-0.5 text-[10px] font-bold ${sev.className}`}>
+                          <span className={`rounded border px-1.5 py-0.5 text-[10px] font-bold ${sev.className}`}>
                             {sev.label}
                           </span>
-                          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-600">
+                          <span className="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-600">
                             {t.channelName}
                           </span>
                         </div>
 
                         <div className="text-[11px] text-slate-500">
                           <div className="truncate">{t.zokiiName}</div>
-                          <div className="mt-0.5 flex items-center gap-1 text-[10px]">
+                          <div className="mt-0.5 flex items-center gap-1 font-mono text-[10px]">
                             <Clock className="h-3 w-3 text-slate-400" />
-                            <span>SLA {t.slaHours} ч (до {t.deadlineAt})</span>
+                            <span>SLA {t.slaHours}ч ({t.deadlineAt})</span>
                           </div>
                         </div>
 
-                        {/* Operator assignment & priority controls */}
                         {canDispatch && t.status !== 'resolved' ? (
-                          <div className="space-y-1.5 border-t border-slate-100 pt-2">
+                          <div className="space-y-1.5 border-t border-zinc-100 pt-2">
                             <select
                               aria-label={`Назначить исполнителя для ${t.id}`}
                               value={t.assigneeId}
                               onChange={(e) => assignExecutor(t, e.target.value)}
-                              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] font-medium outline-none"
+                              className="w-full rounded border border-zinc-200 bg-zinc-50 px-2 py-1 text-[11px] font-medium outline-none"
                             >
                               <option value="">Назначить исполнителя...</option>
                               {executors.map((ex) => (
@@ -365,7 +382,7 @@ export function TicketsView({
                                 onChange={(e) =>
                                   changePriority(t, e.target.value as TicketPriority)
                                 }
-                                className="flex-1 rounded-lg border border-slate-200 bg-slate-50 px-1.5 py-1 text-[10px] font-bold outline-none"
+                                className="flex-1 rounded border border-zinc-200 bg-zinc-50 px-1.5 py-1 text-[10px] font-bold outline-none"
                               >
                                 <option value="P1">P1 (2ч)</option>
                                 <option value="P2">P2 (6ч)</option>
@@ -378,7 +395,7 @@ export function TicketsView({
                                 onChange={(e) =>
                                   changeStatus(t, e.target.value as TicketStatus)
                                 }
-                                className="flex-1 rounded-lg border border-indigo-200 bg-indigo-50 px-1.5 py-1 text-[10px] font-bold text-indigo-800 outline-none"
+                                className="flex-1 rounded border border-teal-200 bg-teal-50 px-1.5 py-1 text-[10px] font-bold text-teal-900 outline-none"
                               >
                                 {KANBAN_COLS.map((st) => (
                                   <option key={st} value={st}>
@@ -389,9 +406,9 @@ export function TicketsView({
                             </div>
                           </div>
                         ) : (
-                          <div className="border-t border-slate-100 pt-2 text-[11px] text-slate-600 flex items-center justify-between gap-1">
+                          <div className="border-t border-zinc-100 pt-2 text-[11px] text-slate-600 flex items-center justify-between gap-1">
                             <span className="inline-flex items-center gap-1 truncate">
-                              <UserCheck className="h-3 w-3 text-indigo-500 shrink-0" />
+                              <UserCheck className="h-3 w-3 text-teal-700 shrink-0" />
                               {t.assigneeName}
                             </span>
                             {canEngineerAct && t.status !== 'resolved' ? (
@@ -404,7 +421,7 @@ export function TicketsView({
                                       : 'review';
                                   changeStatus(t, next);
                                 }}
-                                className="rounded-lg bg-indigo-600 px-2 py-1 text-[10px] font-bold text-white hover:bg-indigo-700 shrink-0"
+                                className="rounded bg-teal-700 px-2 py-1 text-[10px] font-bold text-white hover:bg-teal-800 shrink-0"
                               >
                                 {t.status === 'in_progress' ? 'На проверку' : 'В работу'}
                               </button>
@@ -420,10 +437,10 @@ export function TicketsView({
           })}
         </div>
       ) : (
-        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <div className="overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-xs">
           <div tabIndex={0} role="region" aria-label="Таблица заявок и инцидентов" className="table-region max-h-[65vh]">
             <table className="w-full text-left text-xs text-slate-600">
-              <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-700">
+              <thead className="border-b border-zinc-200 bg-zinc-50 text-[11px] font-bold uppercase tracking-wider text-slate-700">
                 <tr>
                   <th className="p-3.5">ID / Тип</th>
                   <th className="p-3.5">Описание и объект</th>
@@ -433,11 +450,11 @@ export function TicketsView({
                   <th className="p-3.5 text-right">Карточка</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-zinc-100">
                 {filteredTickets.map((t) => (
-                  <tr key={t.id} className="hover:bg-slate-50/80">
+                  <tr key={t.id} className="hover:bg-zinc-50/80">
                     <td className="p-3.5">
-                      <div className="font-mono font-bold text-indigo-700">{t.id}</div>
+                      <div className="font-mono font-bold text-teal-800">{t.id}</div>
                       <div className="text-[10px] text-slate-400">
                         {t.type === 'incident' ? 'Инцидент' : 'Заявка'} • {t.source === 'monitoring' ? 'Мониторинг' : 'Специалист'}
                       </div>
@@ -449,14 +466,14 @@ export function TicketsView({
                       </div>
                     </td>
                     <td className="p-3.5">
-                      <span className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${PRIORITY_META[t.priority].className}`}>
+                      <span className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-bold ${PRIORITY_META[t.priority].className}`}>
                         {t.priority}
                       </span>
-                      <div className="mt-1 text-[10px] text-slate-500">до {t.deadlineAt}</div>
+                      <div className="mt-1 font-mono text-[10px] text-slate-500">до {t.deadlineAt}</div>
                     </td>
                     <td className="p-3.5 font-medium text-slate-800">{t.assigneeName}</td>
                     <td className="p-3.5">
-                      <span className={`rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${TICKET_STATUS_META[t.status].badgeClass}`}>
+                      <span className={`rounded border px-2 py-0.5 text-[10px] font-bold ${TICKET_STATUS_META[t.status].badgeClass}`}>
                         {TICKET_STATUS_META[t.status].label}
                       </span>
                     </td>
@@ -468,7 +485,7 @@ export function TicketsView({
                             setDetailTicket(t);
                             setResolutionText(t.resolutionNotes || '');
                           }}
-                          className="rounded-xl border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-[11px] font-bold text-indigo-700 hover:bg-indigo-100"
+                          className="rounded-lg border border-zinc-300 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-700 hover:bg-zinc-50"
                         >
                           Открыть
                         </button>
@@ -477,7 +494,7 @@ export function TicketsView({
                             type="button"
                             aria-label={`Удалить ${t.id}`}
                             onClick={() => onSaveTickets(tickets.filter((x) => x.id !== t.id))}
-                            className="rounded-xl border border-rose-200 bg-rose-50 p-1.5 text-rose-600 hover:bg-rose-100"
+                            className="rounded-lg border border-rose-200 bg-rose-50 p-1.5 text-rose-600 hover:bg-rose-100"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
@@ -509,7 +526,7 @@ export function TicketsView({
                 id="t-type"
                 value={tType}
                 onChange={(e) => setTType(e.target.value as TicketType)}
-                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 outline-none"
+                className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 outline-none"
               >
                 <option value="incident">Инцидент / сбой связи или СКЗИ</option>
                 <option value="request">Заявка на настройку / обслуживание</option>
@@ -524,7 +541,7 @@ export function TicketsView({
                 id="t-sev"
                 value={tSeverity}
                 onChange={(e) => setTSeverity(e.target.value as TicketSeverity)}
-                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 outline-none"
+                className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 outline-none"
               >
                 <option value="critical">Критическая (SLA 2 ч)</option>
                 <option value="high">Высокая (SLA 6 ч)</option>
@@ -546,7 +563,7 @@ export function TicketsView({
                   setTZokiiId(e.target.value);
                   setTChannelId('');
                 }}
-                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 outline-none"
+                className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 outline-none"
               >
                 {zokii.map((z) => (
                   <option key={z.id} value={z.id}>
@@ -564,7 +581,7 @@ export function TicketsView({
                 id="t-ch"
                 value={tChannelId}
                 onChange={(e) => setTChannelId(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 outline-none"
+                className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 outline-none"
               >
                 <option value="">Основной канал объекта</option>
                 {availableChannelsForZokii.map((c) => (
@@ -584,7 +601,7 @@ export function TicketsView({
               id="t-cat"
               value={tCategory}
               onChange={(e) => setTCategory(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 outline-none"
+              className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 outline-none"
             >
               {TICKET_CATEGORIES.map((cat) => (
                 <option key={cat} value={cat}>
@@ -604,7 +621,7 @@ export function TicketsView({
               value={tTitle}
               onChange={(e) => setTTitle(e.target.value)}
               placeholder="Например: Потеря пакетов на шлюзе ViPNet Coordinator"
-              className="w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-indigo-500"
+              className="w-full rounded-lg border border-zinc-300 px-3 py-2 outline-none focus:border-teal-600"
             />
           </div>
 
@@ -619,7 +636,7 @@ export function TicketsView({
               value={tDesc}
               onChange={(e) => setTDesc(e.target.value)}
               placeholder="Укажите наблюдаемые симптомы, параметры шлюза, коды ошибок..."
-              className="w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-indigo-500"
+              className="w-full rounded-lg border border-zinc-300 px-3 py-2 outline-none focus:border-teal-600"
             />
           </div>
 
@@ -627,13 +644,13 @@ export function TicketsView({
             <button
               type="button"
               onClick={() => setCreateOpen(false)}
-              className="rounded-xl border border-slate-300 px-4 py-2 font-semibold text-slate-700 hover:bg-slate-50"
+              className="rounded-lg border border-zinc-300 px-4 py-2 font-semibold text-slate-700 hover:bg-zinc-50"
             >
               Отмена
             </button>
             <button
               type="submit"
-              className="rounded-xl bg-indigo-600 px-4 py-2 font-bold text-white hover:bg-indigo-700"
+              className="rounded-lg bg-teal-700 px-4 py-2 font-bold text-white hover:bg-teal-800"
             >
               Зарегистрировать обращение
             </button>
@@ -641,7 +658,7 @@ export function TicketsView({
         </form>
       </ModalDialog>
 
-      {/* Modal: Ticket Detail & Resolution */}
+      {/* Modal: Ticket Detail */}
       <ModalDialog
         open={Boolean(detailTicket)}
         onClose={() => setDetailTicket(null)}
@@ -651,25 +668,25 @@ export function TicketsView({
       >
         {detailTicket ? (
           <div className="space-y-4 text-xs">
-            <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200 bg-slate-50 p-3.5">
-              <span className={`rounded-full border px-2.5 py-0.5 font-bold ${TICKET_STATUS_META[detailTicket.status].badgeClass}`}>
+            <div className="flex flex-wrap items-center gap-2 rounded-lg border border-zinc-200 bg-zinc-50 p-3">
+              <span className={`rounded border px-2 py-0.5 font-bold ${TICKET_STATUS_META[detailTicket.status].badgeClass}`}>
                 {TICKET_STATUS_META[detailTicket.status].label}
               </span>
-              <span className={`rounded px-2 py-0.5 font-bold ${PRIORITY_META[detailTicket.priority].className}`}>
+              <span className={`rounded px-2 py-0.5 font-mono font-bold ${PRIORITY_META[detailTicket.priority].className}`}>
                 {PRIORITY_META[detailTicket.priority].label}
               </span>
-              <span className={`rounded-full border px-2.5 py-0.5 font-bold ${SEVERITY_META[detailTicket.severity].className}`}>
+              <span className={`rounded border px-2 py-0.5 font-bold ${SEVERITY_META[detailTicket.severity].className}`}>
                 {SEVERITY_META[detailTicket.severity].label}
               </span>
-              <span className="ml-auto text-slate-500">
+              <span className="ml-auto font-mono text-slate-500">
                 Создано: <strong>{detailTicket.createdAt}</strong>
               </span>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 p-4 space-y-2">
-              <div className="text-[10px] font-bold uppercase text-slate-400">Описание проблемы</div>
+            <div className="rounded-lg border border-zinc-200 p-4 space-y-2">
+              <div className="font-mono text-[10px] font-bold uppercase text-slate-400">Описание проблемы</div>
               <p className="text-slate-800 leading-relaxed">{detailTicket.description}</p>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 border-t border-slate-100 pt-2 text-[11px]">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 border-t border-zinc-100 pt-2 text-[11px]">
                 <div>
                   <span className="text-slate-400 block">Инициатор</span>
                   <strong>{detailTicket.authorName}</strong>
@@ -680,13 +697,13 @@ export function TicketsView({
                 </div>
                 <div>
                   <span className="text-slate-400 block">Контрольный срок SLA</span>
-                  <strong>{detailTicket.deadlineAt}</strong>
+                  <strong className="font-mono">{detailTicket.deadlineAt}</strong>
                 </div>
               </div>
             </div>
 
             {user.role !== 'director' && detailTicket.status !== 'resolved' ? (
-              <div className="rounded-2xl border border-indigo-200 bg-indigo-50/40 p-4 space-y-3">
+              <div className="rounded-lg border border-teal-200 bg-teal-50/50 p-4 space-y-3">
                 <label htmlFor="res-notes" className="block font-bold text-slate-800">
                   Отчёт о восстановлении связи / выполненные работы
                 </label>
@@ -696,14 +713,14 @@ export function TicketsView({
                   value={resolutionText}
                   onChange={(e) => setResolutionText(e.target.value)}
                   placeholder="Опишите выполненные действия, замену ключей, проверку доступности канала..."
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 outline-none"
+                  className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 outline-none"
                 />
                 <div className="flex flex-wrap justify-end gap-2">
                   {detailTicket.status !== 'in_progress' ? (
                     <button
                       type="button"
                       onClick={() => changeStatus(detailTicket, 'in_progress', resolutionText)}
-                      className="rounded-xl bg-amber-500 px-3.5 py-2 font-bold text-white hover:bg-amber-600"
+                      className="rounded-lg bg-amber-600 px-3.5 py-2 font-bold text-white hover:bg-amber-700"
                     >
                       Взять в работу
                     </button>
@@ -712,7 +729,7 @@ export function TicketsView({
                     <button
                       type="button"
                       onClick={() => changeStatus(detailTicket, 'review', resolutionText)}
-                      className="rounded-xl bg-purple-600 px-3.5 py-2 font-bold text-white hover:bg-purple-700"
+                      className="rounded-lg bg-violet-600 px-3.5 py-2 font-bold text-white hover:bg-violet-700"
                     >
                       Отправить на проверку
                     </button>
@@ -727,7 +744,7 @@ export function TicketsView({
                           resolutionText || 'Связь восстановлена, параметры КЗС в норме'
                         )
                       }
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2 font-bold text-white hover:bg-emerald-700"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 font-bold text-white hover:bg-emerald-700"
                     >
                       <CheckCircle2 className="h-4 w-4" />
                       <span>Закрыть (связь восстановлена)</span>
@@ -736,8 +753,8 @@ export function TicketsView({
                 </div>
               </div>
             ) : detailTicket.resolutionNotes ? (
-              <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
-                <div className="text-[10px] font-bold uppercase text-emerald-700 mb-1">
+              <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-4">
+                <div className="font-mono text-[10px] font-bold uppercase text-emerald-700 mb-1">
                   Результат восстановления
                 </div>
                 <div className="text-emerald-950 font-medium">{detailTicket.resolutionNotes}</div>
@@ -745,16 +762,16 @@ export function TicketsView({
             ) : null}
 
             <div>
-              <div className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+              <div className="mb-2 font-mono text-[11px] font-bold uppercase tracking-wider text-slate-500">
                 История прохождения этапов
               </div>
               <div className="space-y-1.5">
                 {detailTicket.history.map((h, idx) => (
-                  <div key={idx} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-100 bg-slate-50 px-3 py-2 text-[11px]">
+                  <div key={idx} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-zinc-100 bg-zinc-50 px-3 py-2 text-[11px]">
                     <div>
                       <strong className="text-slate-900">{h.by}</strong>
                       <span className="mx-1.5 text-slate-400">→</span>
-                      <span className="font-semibold text-indigo-700">
+                      <span className="font-semibold text-teal-800">
                         {TICKET_STATUS_META[h.to]?.label || h.to}
                       </span>
                       {h.note ? <span className="ml-2 text-slate-600">({h.note})</span> : null}

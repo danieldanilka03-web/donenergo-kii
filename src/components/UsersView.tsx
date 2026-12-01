@@ -56,28 +56,27 @@ export function UsersView({
 
   return (
     <div className="mx-auto max-w-7xl space-y-5">
-      {/* Employees Table */}
-      <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 p-5">
-          <div>
-            <div className="flex items-center gap-2">
-              <Users className="h-5 w-5 text-indigo-600" />
+      <div className="overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-xs">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-100 p-4">
+          <div className="flex items-center gap-2.5">
+            <Users className="h-5 w-5 text-teal-700" />
+            <div>
               <h2 className="text-base font-bold text-slate-900">
                 Сотрудники и ролевая модель доступа ИС КИИ
               </h2>
+              <p className="text-xs text-slate-500">
+                Разграничение полномочий для администратора, специалиста ИБ, дежурного оператора, сетевого инженера и руководителя
+              </p>
             </div>
-            <p className="mt-0.5 text-xs text-slate-500">
-              Разграничение полномочий для администратора, специалиста ИБ, дежурного оператора, сетевого инженера и руководителя
-            </p>
           </div>
-          <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-700">
-            Всего сотрудников: {users.length}
+          <span className="rounded bg-zinc-100 px-2.5 py-1 font-mono text-xs font-bold text-slate-700">
+            Штат: {users.length}
           </span>
         </div>
 
         <div tabIndex={0} role="region" aria-label="Таблица сотрудников системы" className="table-region">
           <table className="w-full text-left text-xs text-slate-600">
-            <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-700">
+            <thead className="border-b border-zinc-200 bg-zinc-50 text-[11px] font-bold uppercase tracking-wider text-slate-700">
               <tr>
                 <th className="p-3.5">ФИО / Должность</th>
                 <th className="p-3.5">Контакты</th>
@@ -86,15 +85,15 @@ export function UsersView({
                 <th className="p-3.5">Учётная запись</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-zinc-100">
               {users.map((u) => {
                 const isSelf = u.id === currentUser.id;
                 const roleMeta = ROLE_META[u.role];
                 return (
-                  <tr key={u.id} className="hover:bg-slate-50/80">
+                  <tr key={u.id} className="hover:bg-zinc-50/80">
                     <td className="p-3.5">
                       <div className="font-bold text-slate-900">
-                        {u.name} {isSelf ? <span className="text-indigo-600">(Вы)</span> : null}
+                        {u.name} {isSelf ? <span className="text-teal-700">(Вы)</span> : null}
                       </div>
                       <div className="text-[11px] text-slate-500">{u.position}</div>
                     </td>
@@ -108,7 +107,7 @@ export function UsersView({
                           aria-label={`Подразделение для ${u.name}`}
                           value={u.department}
                           onChange={(e) => onPatchUser(u.id, { department: e.target.value })}
-                          className="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-[11px] font-medium outline-none"
+                          className="rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 text-[11px] font-medium outline-none"
                         >
                           {BRANCHES.map((b) => (
                             <option key={b} value={b}>
@@ -126,7 +125,7 @@ export function UsersView({
                           aria-label={`Роль для ${u.name}`}
                           value={u.role}
                           onChange={(e) => onPatchUser(u.id, { role: e.target.value as UserRole })}
-                          className={`rounded-xl border px-2.5 py-1.5 text-[11px] font-bold outline-none ${roleMeta.badgeClass}`}
+                          className={`rounded-lg border px-2.5 py-1.5 text-[11px] font-bold outline-none ${roleMeta.badgeClass}`}
                         >
                           {ROLES.map((r) => (
                             <option key={r} value={r}>
@@ -135,7 +134,7 @@ export function UsersView({
                           ))}
                         </select>
                       ) : (
-                        <span className={`rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${roleMeta.badgeClass}`}>
+                        <span className={`rounded border px-2 py-0.5 text-[11px] font-bold ${roleMeta.badgeClass}`}>
                           {roleMeta.label}
                         </span>
                       )}
@@ -145,7 +144,7 @@ export function UsersView({
                         <button
                           type="button"
                           onClick={() => onPatchUser(u.id, { active: !u.active })}
-                          className={`rounded-xl border px-2.5 py-1 text-[11px] font-bold transition ${
+                          className={`rounded-lg border px-2.5 py-1 text-[11px] font-bold transition ${
                             u.active
                               ? 'border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
                               : 'border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100'
@@ -155,7 +154,7 @@ export function UsersView({
                         </button>
                       ) : (
                         <span
-                          className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
+                          className={`rounded px-2 py-0.5 text-[10px] font-bold ${
                             u.active
                               ? 'bg-emerald-100 text-emerald-800'
                               : 'bg-rose-100 text-rose-800'
@@ -173,11 +172,10 @@ export function UsersView({
         </div>
       </div>
 
-      {/* Departments Grid */}
-      <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm space-y-4">
+      <div className="rounded-xl border border-zinc-200 bg-white p-4 shadow-xs space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <Building2 className="h-5 w-5 text-indigo-600" />
+            <Building2 className="h-5 w-5 text-teal-700" />
             <div>
               <h3 className="text-sm font-bold text-slate-900">
                 Ответственные подразделения и филиалы АО «Донэнерго»
@@ -191,9 +189,9 @@ export function UsersView({
             <button
               type="button"
               onClick={() => setDepModalOpen(true)}
-              className="flex items-center gap-1.5 rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-bold text-white hover:bg-slate-800"
+              className="flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-2 text-xs font-bold text-white hover:bg-slate-800"
             >
-              <Plus className="h-4 w-4" />
+              <Plus className="h-3.5 w-3.5" />
               <span>Добавить подразделение</span>
             </button>
           ) : null}
@@ -201,9 +199,9 @@ export function UsersView({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {departments.map((d) => (
-            <div key={d.id} className="rounded-2xl border border-slate-200 bg-slate-50/60 p-4 text-xs">
+            <div key={d.id} className="rounded-lg border border-zinc-200 bg-zinc-50/70 p-3.5 text-xs">
               <div className="flex items-center justify-between">
-                <span className="font-mono font-bold text-indigo-700">{d.code}</span>
+                <span className="font-mono font-bold text-teal-800">{d.code}</span>
                 <span className="text-[11px] text-slate-500">{d.city}</span>
               </div>
               <div className="mt-1 font-bold text-slate-900">{d.name}</div>
@@ -211,7 +209,7 @@ export function UsersView({
                 <Shield className="h-3.5 w-3.5 text-slate-400" />
                 Руководитель: <strong>{d.headName}</strong>
               </div>
-              <div className="mt-0.5 text-[11px] text-slate-500">Тел.: {d.phone}</div>
+              <div className="mt-0.5 font-mono text-[11px] text-slate-500">{d.phone}</div>
             </div>
           ))}
         </div>
@@ -234,7 +232,7 @@ export function UsersView({
                 value={depCode}
                 onChange={(e) => setDepCode(e.target.value)}
                 placeholder="АМЭС"
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 outline-none"
+                className="w-full rounded-lg border border-zinc-300 px-3 py-2 outline-none"
               />
             </div>
             <div>
@@ -247,7 +245,7 @@ export function UsersView({
                 value={depCity}
                 onChange={(e) => setDepCity(e.target.value)}
                 placeholder="Азов"
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 outline-none"
+                className="w-full rounded-lg border border-zinc-300 px-3 py-2 outline-none"
               />
             </div>
           </div>
@@ -262,7 +260,7 @@ export function UsersView({
               value={depName}
               onChange={(e) => setDepName(e.target.value)}
               placeholder="Азовские МЭС"
-              className="w-full rounded-xl border border-slate-300 px-3 py-2 outline-none"
+              className="w-full rounded-lg border border-zinc-300 px-3 py-2 outline-none"
             />
           </div>
 
@@ -276,7 +274,7 @@ export function UsersView({
                 required
                 value={depHead}
                 onChange={(e) => setDepHead(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 outline-none"
+                className="w-full rounded-lg border border-zinc-300 px-3 py-2 outline-none"
               />
             </div>
             <div>
@@ -288,7 +286,7 @@ export function UsersView({
                 required
                 value={depPhone}
                 onChange={(e) => setDepPhone(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 outline-none"
+                className="w-full rounded-lg border border-zinc-300 px-3 py-2 outline-none"
               />
             </div>
           </div>
@@ -297,13 +295,13 @@ export function UsersView({
             <button
               type="button"
               onClick={() => setDepModalOpen(false)}
-              className="rounded-xl border border-slate-300 px-4 py-2 font-semibold text-slate-700"
+              className="rounded-lg border border-zinc-300 px-4 py-2 font-semibold text-slate-700"
             >
               Отмена
             </button>
             <button
               type="submit"
-              className="rounded-xl bg-slate-900 px-4 py-2 font-bold text-white"
+              className="rounded-lg bg-teal-700 px-4 py-2 font-bold text-white"
             >
               Сохранить
             </button>

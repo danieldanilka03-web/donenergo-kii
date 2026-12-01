@@ -34,7 +34,6 @@ export function ModalDialog({
     }
   }, [open]);
 
-  // Fallback light-dismiss for browsers without <dialog closedby="any">
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog || ('closedBy' in HTMLDialogElement.prototype)) return;
@@ -78,9 +77,9 @@ export function ModalDialog({
       aria-labelledby={titleId}
       onClose={handleClose}
       {...({ closedby: 'any' } as Record<string, string>)}
-      className={`${maxWidthClass} rounded-3xl border border-slate-200 bg-white p-0 text-slate-800 shadow-2xl open:flex open:flex-col`}
+      className={`${maxWidthClass} rounded-xl border border-zinc-200 bg-white p-0 text-slate-800 shadow-2xl open:flex open:flex-col`}
     >
-      <div className="flex items-start justify-between gap-4 border-b border-slate-100 px-6 py-4 shrink-0">
+      <div className="flex items-start justify-between gap-4 border-b border-zinc-100 bg-zinc-50/70 px-6 py-4 shrink-0">
         <div>
           <h1 id={titleId} className="text-base font-bold text-slate-900">
             {title}
@@ -91,7 +90,7 @@ export function ModalDialog({
           type="button"
           onClick={() => dialogRef.current?.close()}
           aria-label="Закрыть окно"
-          className="rounded-xl border border-slate-200 bg-slate-50 p-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800"
+          className="rounded-lg border border-zinc-200 bg-white p-1.5 text-slate-500 transition-colors hover:bg-zinc-100 hover:text-slate-900"
         >
           <X className="h-4 w-4" />
         </button>

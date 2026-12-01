@@ -68,7 +68,7 @@ export function MonitoringModal({
       maxWidthClass="w-full max-w-3xl"
     >
       <div className="space-y-4 text-xs">
-        <div className="rounded-2xl border border-indigo-200 bg-indigo-50/70 p-3.5 text-indigo-950">
+        <div className="rounded-lg border border-teal-200 bg-teal-50/70 p-3.5 text-teal-950">
           При поступлении аварийного события система автоматически обновляет состояние канала и объекта ЗОКИИ, регистрирует инцидент и рассылает уведомления дежурному оператору, службе ИБ и администратору.
         </div>
 
@@ -81,7 +81,7 @@ export function MonitoringModal({
               id="mon-channel"
               value={selectedId}
               onChange={(e) => setChannelId(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-medium outline-none"
+              className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 font-medium outline-none"
             >
               {channels.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -99,7 +99,7 @@ export function MonitoringModal({
               id="mon-event"
               value={eventType}
               onChange={(e) => setEventType(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-medium outline-none"
+              className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 font-medium outline-none"
             >
               <option value="tunnel_down">Разрыв криптотуннеля (Потеря IKE SA)</option>
               <option value="cert_expired">Истечение / блокировка сертификата СКЗИ</option>
@@ -119,7 +119,7 @@ export function MonitoringModal({
             value={details}
             onChange={(e) => setDetails(e.target.value)}
             placeholder="Например: Потеря несущей на основном вводе ВОЛС..."
-            className="w-full rounded-xl border border-slate-300 px-3 py-2 outline-none"
+            className="w-full rounded-lg border border-zinc-300 px-3 py-2 outline-none"
           />
         </div>
 
@@ -128,7 +128,7 @@ export function MonitoringModal({
             type="button"
             disabled={sending}
             onClick={() => sendSignal()}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 px-4 py-2 font-bold text-white shadow-sm hover:bg-rose-700 disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-4 py-2 font-bold text-white shadow-xs hover:bg-rose-700 disabled:opacity-60"
           >
             <AlertOctagon className="h-4 w-4" />
             <span>Отправить выбранный сигнал</span>
@@ -138,30 +138,30 @@ export function MonitoringModal({
             type="button"
             disabled={sending}
             onClick={() => sendSignal('heartbeat')}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 font-bold text-white shadow-sm hover:bg-emerald-700 disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-teal-700 px-4 py-2 font-bold text-white shadow-xs hover:bg-teal-800 disabled:opacity-60"
           >
             <CheckCircle2 className="h-4 w-4" />
             <span>Восстановить канал (Heartbeat OK)</span>
           </button>
         </div>
 
-        <div className="border-t border-slate-100 pt-3">
+        <div className="border-t border-zinc-100 pt-3">
           <div className="mb-2 flex items-center gap-1.5 font-bold text-slate-700">
-            <Radio className="h-3.5 w-3.5 text-indigo-600" />
+            <Radio className="h-3.5 w-3.5 text-teal-700" />
             Журнал последних телеметрических событий ({logs.length})
           </div>
           <div className="max-h-52 space-y-1.5 overflow-y-auto pr-1 custom-scroll">
             {logs.slice().reverse().slice(0, 12).map((l) => (
               <div
                 key={l.id}
-                className={`flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3 py-2 text-[11px] ${
-                  l.isAlarm ? 'border-rose-200 bg-rose-50/60' : 'border-slate-200 bg-slate-50'
+                className={`flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3 py-2 text-[11px] ${
+                  l.isAlarm ? 'border-rose-200 bg-rose-50/60' : 'border-zinc-200 bg-zinc-50'
                 }`}
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
-                    <Activity className={`h-3 w-3 ${l.isAlarm ? 'text-rose-600' : 'text-emerald-600'}`} />
-                    <span className="font-mono font-bold text-indigo-700">{l.channelCode}</span>
+                    <Activity className={`h-3 w-3 ${l.isAlarm ? 'text-rose-600' : 'text-teal-700'}`} />
+                    <span className="font-mono font-bold text-teal-800">{l.channelCode}</span>
                     <span className="font-bold">{l.tunnelState}</span>
                     {l.ticketId ? (
                       <span className="rounded bg-rose-100 px-1.5 py-0.5 font-mono text-[10px] font-bold text-rose-800">

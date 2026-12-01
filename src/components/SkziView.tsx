@@ -107,13 +107,13 @@ export function SkziView({ user, skzi, zokii, onSaveSkzi, onNotify }: SkziViewPr
 
   return (
     <div className="mx-auto max-w-7xl space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-zinc-200 bg-white p-4 shadow-xs">
         <div>
-          <h2 className="text-lg font-bold text-slate-900">
-            Учёт СКЗИ, ключевых носителей и сроков действия сертификатов
+          <h2 className="text-base font-bold text-slate-900">
+            Поэкземплярный журнал учёта СКЗИ и ключевых носителей
           </h2>
           <p className="text-xs text-slate-500">
-            Поэкземплярный журнал учёта криптографических средств и ключевой информации (Приказ ФСБ № 152 / 187-ФЗ)
+            Контроль сроков действия сертификатов, формуляров ФСБ и плановой ротации ключей
           </p>
         </div>
 
@@ -137,9 +137,9 @@ export function SkziView({ user, skzi, zokii, onSaveSkzi, onNotify }: SkziViewPr
                 ])
               )
             }
-            className="flex items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+            className="flex items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-zinc-50"
           >
-            <Download className="h-4 w-4 text-emerald-600" />
+            <Download className="h-3.5 w-3.5 text-teal-700" />
             <span>Выгрузить журнал</span>
           </button>
 
@@ -147,86 +147,87 @@ export function SkziView({ user, skzi, zokii, onSaveSkzi, onNotify }: SkziViewPr
             <button
               type="button"
               onClick={() => setModalOpen(true)}
-              className="flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-indigo-700"
+              className="flex items-center gap-1.5 rounded-lg bg-teal-700 px-3 py-2 text-xs font-bold text-white hover:bg-teal-800"
             >
-              <Plus className="h-4 w-4" />
+              <Plus className="h-3.5 w-3.5" />
               <span>Поставить СКЗИ на учёт</span>
             </button>
           ) : null}
         </div>
       </div>
 
-      {/* Summary cards */}
+      {/* Urgency Filter Buckets */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <button
           type="button"
           onClick={() => setFilterStatus('all')}
-          className={`rounded-2xl border p-4 text-left transition ${
-            filterStatus === 'all' ? 'border-indigo-500 bg-indigo-50/50' : 'border-slate-200 bg-white'
+          className={`rounded-xl border border-l-4 border-l-slate-700 p-3.5 text-left transition ${
+            filterStatus === 'all' ? 'border-teal-600 bg-teal-50/40' : 'border-zinc-200 bg-white'
           }`}
         >
-          <div className="text-[11px] font-bold uppercase text-slate-400">Всего экземпляров СКЗИ</div>
+          <div className="font-mono text-[10px] font-bold uppercase text-slate-400">Всего экземпляров</div>
           <div className="mt-1 text-2xl font-black text-slate-900">{counts.total}</div>
         </button>
 
         <button
           type="button"
           onClick={() => setFilterStatus('valid')}
-          className={`rounded-2xl border p-4 text-left transition ${
-            filterStatus === 'valid' ? 'border-emerald-500 bg-emerald-50/50' : 'border-slate-200 bg-white'
+          className={`rounded-xl border border-l-4 border-l-emerald-600 p-3.5 text-left transition ${
+            filterStatus === 'valid' ? 'border-emerald-600 bg-emerald-50/40' : 'border-zinc-200 bg-white'
           }`}
         >
-          <div className="text-[11px] font-bold uppercase text-emerald-600">Ключи действуют</div>
+          <div className="font-mono text-[10px] font-bold uppercase text-emerald-700">Ключи действуют</div>
           <div className="mt-1 text-2xl font-black text-emerald-700">{counts.valid}</div>
         </button>
 
         <button
           type="button"
           onClick={() => setFilterStatus('expiring')}
-          className={`rounded-2xl border p-4 text-left transition ${
-            filterStatus === 'expiring' ? 'border-amber-500 bg-amber-50/50' : 'border-slate-200 bg-white'
+          className={`rounded-xl border border-l-4 border-l-amber-500 p-3.5 text-left transition ${
+            filterStatus === 'expiring' ? 'border-amber-500 bg-amber-50/40' : 'border-zinc-200 bg-white'
           }`}
         >
-          <div className="text-[11px] font-bold uppercase text-amber-600">Истекают (&le; 30 дн.)</div>
+          <div className="font-mono text-[10px] font-bold uppercase text-amber-700">Истекают (&le; 30 дн.)</div>
           <div className="mt-1 text-2xl font-black text-amber-700">{counts.expiring}</div>
         </button>
 
         <button
           type="button"
           onClick={() => setFilterStatus('expired')}
-          className={`rounded-2xl border p-4 text-left transition ${
-            filterStatus === 'expired' ? 'border-rose-500 bg-rose-50/50' : 'border-slate-200 bg-white'
+          className={`rounded-xl border border-l-4 border-l-rose-600 p-3.5 text-left transition ${
+            filterStatus === 'expired' ? 'border-rose-600 bg-rose-50/40' : 'border-zinc-200 bg-white'
           }`}
         >
-          <div className="text-[11px] font-bold uppercase text-rose-600">Просрочены</div>
+          <div className="font-mono text-[10px] font-bold uppercase text-rose-700">Просрочены</div>
           <div className="mt-1 text-2xl font-black text-rose-700">{counts.expired}</div>
         </button>
       </div>
 
-      {/* Table */}
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      {/* Table with Lifespan Progress Bar */}
+      <div className="overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-xs">
         <div tabIndex={0} role="region" aria-label="Журнал учёта СКЗИ и ключевых носителей" className="table-region max-h-[65vh]">
           <table className="w-full text-left text-xs text-slate-600">
-            <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-700">
+            <thead className="border-b border-zinc-200 bg-zinc-50 text-[11px] font-bold uppercase tracking-wider text-slate-700">
               <tr>
                 <th className="p-3.5">Инв. № / СКЗИ</th>
                 <th className="p-3.5">Формуляр / Носитель</th>
-                <th className="p-3.5">Объект ЗОКИИ / Размещение</th>
-                <th className="p-3.5">Срок действия ключа</th>
+                <th className="p-3.5">Объект ЗОКИИ / Место</th>
+                <th className="p-3.5">Ресурс сертификата</th>
                 <th className="p-3.5">Статус</th>
                 {canManageKeys ? <th className="p-3.5 text-right">Операции ИБ</th> : null}
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-zinc-100">
               {filtered.map((item) => {
                 const days = daysUntil(item.certValidTo);
+                const lifePct = Math.max(0, Math.min(100, Math.round((days / 365) * 100)));
                 const meta = SKZI_KEY_STATUS_META[item.keyStatus];
                 return (
-                  <tr key={item.id} className="hover:bg-slate-50/80">
+                  <tr key={item.id} className="hover:bg-zinc-50/80">
                     <td className="p-3.5">
                       <div className="flex items-center gap-1.5">
-                        <KeyRound className="h-3.5 w-3.5 text-indigo-600" />
-                        <span className="font-mono font-bold text-indigo-700">{item.inventoryNo}</span>
+                        <KeyRound className="h-3.5 w-3.5 text-teal-700" />
+                        <span className="font-mono font-bold text-teal-800">{item.inventoryNo}</span>
                       </div>
                       <div className="mt-0.5 font-bold text-slate-900">{item.name}</div>
                       <div className="text-[10px] text-slate-400">
@@ -242,24 +243,37 @@ export function SkziView({ user, skzi, zokii, onSaveSkzi, onNotify }: SkziViewPr
                       <div className="font-semibold text-slate-800">{item.zokiiName}</div>
                       <div className="text-[11px] text-slate-400">{item.location}</div>
                     </td>
-                    <td className="p-3.5">
-                      <div className="font-bold text-slate-900">до {formatShortDate(item.certValidTo)}</div>
-                      <div
-                        className={`text-[10px] font-semibold ${
-                          days < 0 ? 'text-rose-600' : days <= 30 ? 'text-amber-700' : 'text-emerald-700'
-                        }`}
-                      >
-                        {days < 0 ? (
-                          <span className="inline-flex items-center gap-1">
-                            <ShieldAlert className="h-3 w-3" /> Просрочен на {Math.abs(days)} дн.
-                          </span>
-                        ) : (
-                          `Осталось ${days} дн.`
-                        )}
+                    <td className="p-3.5 min-w-[170px]">
+                      <div className="flex items-center justify-between text-[11px]">
+                        <span className="font-bold text-slate-900">до {formatShortDate(item.certValidTo)}</span>
+                        <span
+                          className={`font-mono font-bold ${
+                            days < 0 ? 'text-rose-600' : days <= 30 ? 'text-amber-700' : 'text-emerald-700'
+                          }`}
+                        >
+                          {days < 0 ? `-${Math.abs(days)}д` : `${days}д`}
+                        </span>
                       </div>
+                      <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-zinc-200">
+                        <div
+                          className={`h-full rounded-full ${
+                            days < 0
+                              ? 'bg-rose-600'
+                              : days <= 30
+                              ? 'bg-amber-500'
+                              : 'bg-teal-600'
+                          }`}
+                          style={{ width: `${days < 0 ? 100 : lifePct}%` }}
+                        />
+                      </div>
+                      {days < 0 ? (
+                        <div className="mt-1 inline-flex items-center gap-1 text-[10px] font-bold text-rose-600">
+                          <ShieldAlert className="h-3 w-3" /> Требуется немедленная замена
+                        </div>
+                      ) : null}
                     </td>
                     <td className="p-3.5">
-                      <span className={`rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${meta.className}`}>
+                      <span className={`rounded-md border px-2 py-0.5 text-[10px] font-bold ${meta.className}`}>
                         {meta.label}
                       </span>
                     </td>
@@ -268,7 +282,7 @@ export function SkziView({ user, skzi, zokii, onSaveSkzi, onNotify }: SkziViewPr
                         <button
                           type="button"
                           onClick={() => handleRotateKey(item)}
-                          className="inline-flex items-center gap-1 rounded-xl border border-indigo-200 bg-indigo-50 px-2.5 py-1.5 text-[11px] font-bold text-indigo-700 hover:bg-indigo-100"
+                          className="inline-flex items-center gap-1 rounded-lg border border-teal-300 bg-teal-50 px-2.5 py-1.5 text-[11px] font-bold text-teal-800 hover:bg-teal-100"
                         >
                           <RefreshCw className="h-3.5 w-3.5" />
                           <span>Сменить ключ (+1 год)</span>
@@ -301,7 +315,7 @@ export function SkziView({ user, skzi, zokii, onSaveSkzi, onNotify }: SkziViewPr
                 value={invNo}
                 onChange={(e) => setInvNo(e.target.value)}
                 placeholder="СКЗИ-АЗОВ-0015"
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 outline-none"
+                className="w-full rounded-lg border border-zinc-300 px-3 py-2 outline-none"
               />
             </div>
             <div>
@@ -312,7 +326,7 @@ export function SkziView({ user, skzi, zokii, onSaveSkzi, onNotify }: SkziViewPr
                 id="s-type"
                 value={skziType}
                 onChange={(e) => setSkziType(e.target.value as SkziAsset['skziType'])}
-                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 outline-none"
+                className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 outline-none"
               >
                 <option value="Криптошлюз">Криптошлюз</option>
                 <option value="ПО СКЗИ">ПО СКЗИ</option>
@@ -331,7 +345,7 @@ export function SkziView({ user, skzi, zokii, onSaveSkzi, onNotify }: SkziViewPr
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="ViPNet Coordinator HW1000"
-              className="w-full rounded-xl border border-slate-300 px-3 py-2 outline-none"
+              className="w-full rounded-lg border border-zinc-300 px-3 py-2 outline-none"
             />
           </div>
 
@@ -346,7 +360,7 @@ export function SkziView({ user, skzi, zokii, onSaveSkzi, onNotify }: SkziViewPr
                 value={serial}
                 onChange={(e) => setSerial(e.target.value)}
                 placeholder="VPN-HW1000-55910"
-                className="w-full rounded-xl border border-slate-300 font-mono px-3 py-2 outline-none"
+                className="w-full rounded-lg border border-zinc-300 font-mono px-3 py-2 outline-none"
               />
             </div>
             <div>
@@ -359,7 +373,7 @@ export function SkziView({ user, skzi, zokii, onSaveSkzi, onNotify }: SkziViewPr
                 value={regNo}
                 onChange={(e) => setRegNo(e.target.value)}
                 placeholder="ФСБ-РН-2026/045"
-                className="w-full rounded-xl border border-slate-300 font-mono px-3 py-2 outline-none"
+                className="w-full rounded-lg border border-zinc-300 font-mono px-3 py-2 outline-none"
               />
             </div>
           </div>
@@ -374,7 +388,7 @@ export function SkziView({ user, skzi, zokii, onSaveSkzi, onNotify }: SkziViewPr
                 required
                 value={carrierType}
                 onChange={(e) => setCarrierType(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 outline-none"
+                className="w-full rounded-lg border border-zinc-300 px-3 py-2 outline-none"
               />
             </div>
             <div>
@@ -386,7 +400,7 @@ export function SkziView({ user, skzi, zokii, onSaveSkzi, onNotify }: SkziViewPr
                 value={carrierSerial}
                 onChange={(e) => setCarrierSerial(e.target.value)}
                 placeholder="RT3-774120"
-                className="w-full rounded-xl border border-slate-300 font-mono px-3 py-2 outline-none"
+                className="w-full rounded-lg border border-zinc-300 font-mono px-3 py-2 outline-none"
               />
             </div>
           </div>
@@ -400,7 +414,7 @@ export function SkziView({ user, skzi, zokii, onSaveSkzi, onNotify }: SkziViewPr
                 id="s-zokii"
                 value={zokiiId}
                 onChange={(e) => setZokiiId(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 outline-none"
+                className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 outline-none"
               >
                 {zokii.map((z) => (
                   <option key={z.id} value={z.id}>
@@ -419,7 +433,7 @@ export function SkziView({ user, skzi, zokii, onSaveSkzi, onNotify }: SkziViewPr
                 required
                 value={validTo}
                 onChange={(e) => setValidTo(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 outline-none"
+                className="w-full rounded-lg border border-zinc-300 px-3 py-2 outline-none"
               />
             </div>
           </div>
@@ -433,7 +447,7 @@ export function SkziView({ user, skzi, zokii, onSaveSkzi, onNotify }: SkziViewPr
               value={location}
               onChange={(e) => setLocation(e.target.value)}
               placeholder="ОПУ подстанции, шкаф ШС-1"
-              className="w-full rounded-xl border border-slate-300 px-3 py-2 outline-none"
+              className="w-full rounded-lg border border-zinc-300 px-3 py-2 outline-none"
             />
           </div>
 
@@ -441,13 +455,13 @@ export function SkziView({ user, skzi, zokii, onSaveSkzi, onNotify }: SkziViewPr
             <button
               type="button"
               onClick={() => setModalOpen(false)}
-              className="rounded-xl border border-slate-300 px-4 py-2 font-semibold text-slate-700 hover:bg-slate-50"
+              className="rounded-lg border border-zinc-300 px-4 py-2 font-semibold text-slate-700 hover:bg-zinc-50"
             >
               Отмена
             </button>
             <button
               type="submit"
-              className="rounded-xl bg-indigo-600 px-4 py-2 font-bold text-white hover:bg-indigo-700"
+              className="rounded-lg bg-teal-700 px-4 py-2 font-bold text-white hover:bg-teal-800"
             >
               Поставить на учёт
             </button>
